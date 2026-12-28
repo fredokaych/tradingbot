@@ -1,0 +1,41 @@
+CRYPTO PRACTICE BOT V2.0    |    Lesson 5    |    Paper only
+
+Keep the existing Lesson 3 watcher running. V2 has its own folder, its own
+simulated accounts and no access to exchange accounts. It uses only Python
+3.10+ and the standard library. No extra packages or API keys are needed.
+
+1. Extract the entire ZIP into its own CryptoBotV2 folder.
+2. Open that folder in File Explorer. You should see v2.py in the list.
+3. Click the address bar, type powershell and press Enter.
+4. In this NEW window run
+
+   python .\v2.py
+
+5. Keep both windows open. The browser should display your local dashboard.
+   If necessary, open output\first\first\dashboard.html yourself.
+
+Look for Following. The first accepted quote starts two new virtual $1,000
+accounts in cash. After the next full hour, wait for the first fresh quote.
+Look under New comparison for Checked closes and Latest decisions. Waiting
+is normal. A trade is not required for this exercise.
+
+If you see Waiting, check that the first terminal is still printing paired
+Original and RSI balances. The command that keeps collecting quotes is
+python lesson3.py watch. Do not start a second copy of that watcher.
+
+V2 checks for the original folder under your home directory. If needed, stop
+only V2 with Ctrl+C in the second window and specify your original path.
+
+   python .\v2.py --project "$HOME\AndroidStudioProjects\CryptoPracticeBot" --session first
+
+If your original terminal shows pair_test.sqlite3, use --session test.
+The default file is pair_first.sqlite3. Check that the quote time advances.
+Do not copy a running database into this folder.
+
+Ctrl+C in the second window stops only V2. The same command resumes the
+saved comparison. After a gap of more than three minutes, a first valid quote
+can close a simulated position or skip an entry. No missing prices are invented.
+
+Open Lesson5-V2.html for the lesson, worked example and historical comparison.
+You can read it immediately without starting Python. README.md lists more
+commands and explains the simulation.
