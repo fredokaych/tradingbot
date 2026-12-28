@@ -1,0 +1,1 @@
+﻿Date,Experiment,Pair,Candle interval,Source,First candle UTC,Last candle UTC,Starting USD,Hypothesis before test,Single change,Benchmark,What would count as failure,Net return (%),Benchmark return (%),Fees USD,Slippage USD,Closed trades,Average result USD,Worst drawdown (%),Interruptions,What could invalidate this result,Next question

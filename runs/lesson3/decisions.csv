@@ -1,0 +1,26 @@
+﻿Interval,Next open EAT,Signal RSI,Decision,Original net USD,RSI net USD,Original exit,RSI exit
+Hourly,2026-11-26 03:00:00,62.16274,Both bought,-3.043203,-3.043203,Stop,Stop
+Hourly,2026-11-27 06:00:00,66.10203,Both bought,-3.809679,-3.809679,Stop,Stop
+Hourly,2026-11-29 21:00:00,61.41307,Both bought,-3.913141,-3.913141,Stop,Stop
+Hourly,2026-12-01 09:00:00,62.19052,Both bought,-2.685349,-2.685349,Stop,Stop
+Hourly,2026-12-06 12:00:00,47.55042,RSI rejected,5.361921,,Stop,
+Hourly,2026-12-08 16:00:00,54.97375,Both bought,-4.914062,-4.887499,Stop,Stop
+Hourly,2026-12-09 06:00:00,46.23043,RSI rejected,4.671104,,Stop,
+Hourly,2026-12-12 05:00:00,57.65491,Both bought,-1.846509,-1.827877,Stop,Stop
+Hourly,2026-12-17 07:00:00,61.25827,Both bought,-1.528608,-1.513186,Stop,Stop
+Hourly,2026-12-19 01:00:00,63.48857,Both bought,-0.448407,-0.443883,Stop,Stop
+Hourly,2026-12-22 13:00:00,50.7507,Both bought,4.206096,4.163651,Stop,Stop
+Daily,2025-03-27 03:00:00,50.87444,Both bought,-4.557824,-4.557824,Stop,Stop
+Daily,2025-04-19 03:00:00,51.7478,Both bought,10.952021,10.952021,Stop,Stop
+Daily,2025-06-16 03:00:00,50.18241,Both bought,-1.905453,-1.905453,Cross down,Cross down
+Daily,2025-07-01 03:00:00,54.37919,Both bought,3.84746,3.84746,Stop,Stop
+Daily,2025-08-14 03:00:00,68.48789,Both bought,-5.041627,-5.041627,Stop,Stop
+Daily,2025-09-15 03:00:00,56.94151,Both bought,-3.465838,-3.465838,Stop,Stop
+Daily,2025-10-04 03:00:00,69.01927,Both bought,-3.584601,-3.584601,Stop,Stop
+Daily,2025-12-12 03:00:00,49.62068,RSI rejected,-4.981183,,Stop,
+Daily,2026-01-06 03:00:00,65.44022,Both bought,-4.956313,-4.981212,Stop,Stop
+Daily,2026-03-07 03:00:00,46.19202,RSI rejected,-0.156593,,Stop,
+Daily,2026-04-12 03:00:00,61.5727,Both bought,3.38821,3.405779,Stop,Stop
+Daily,2026-07-11 03:00:00,53.76143,Both bought,-1.842108,-1.851658,Stop,Stop
+Daily,2026-08-21 03:00:00,80.29394,RSI rejected,1.212655,,Stop,
+Daily,2026-09-22 03:00:00,73.75511,RSI rejected,-4.867506,,Stop,

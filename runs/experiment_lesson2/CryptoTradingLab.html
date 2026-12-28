@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>Crypto Trading Lab · A BTC/USD practice guide</title>
+<style>
+:root{--ink:#142f32;--deep:#0e3738;--muted:#51686a;--teal:#00685c;--mint:#b0edcf;--paper:#f5f6f0;--rule:#d7e0d9;--orange:#bd4f33;--loss:#ac392b;--gold:#efad66;--card:#fff;--mono:ui-monospace,Consolas,"Liberation Mono",monospace}
+*{box-sizing:border-box}html{scroll-padding-top:1rem}body{margin:0;background:var(--paper);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}button,select,input{font:inherit;color:inherit}button,a,summary,select{cursor:pointer}a{color:var(--teal);text-underline-offset:3px}button{border:1px solid var(--rule);border-radius:9px;background:#fff;padding:10px 15px;font-weight:650;font-size:14px}button:hover{border-color:var(--teal)}:focus-visible{outline:3px solid #e79937;outline-offset:3px}button:disabled{opacity:.42;cursor:default}button.primary{background:var(--teal);color:#fff;border-color:var(--teal)}button.primary:hover{background:var(--deep)}button.secondary{color:var(--teal);background:transparent}button.selected{background:var(--deep);color:white;border-color:var(--deep)}[hidden]{display:none!important}
+.wrap{max-width:1176px;margin:auto;padding:0 34px}header{background:var(--deep);color:#fafffa}.brandline,.brand,nav,.row,.between,.actions,.legend{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.between,.brandline{justify-content:space-between}.brandline{min-height:70px}.brand{font-weight:730;letter-spacing:-.6px;font-size:21px;gap:10px}.brand svg{width:32px;height:32px}.tiny,.tag,.kicker,.num,.label{font:600 11.5px/1.5 var(--mono);letter-spacing:1.1px;text-transform:uppercase}.tag{font-size:11px;color:var(--mint);border:1px solid #4f8075;padding:4px 11px;border-radius:50px}.tiny{letter-spacing:.7px;color:var(--muted)}nav{gap:32px;border-top:1px solid #ffffff25}nav button{border:0;border-bottom:3px solid transparent;font-size:14px;border-radius:0;padding:14px 1px 12px;background:none;color:#c7dad7}nav button.active{border-color:#a6f0c5;color:white}nav button:hover{color:white;border-color:#619f95}nav .num{color:#89c3b4;font-weight:400;margin-right:7px}main{padding:36px 0 46px}.kicker{color:var(--teal);margin:0 0 9px}h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.13;letter-spacing:-.035em;font-weight:680}h1{font-family:Georgia,serif;font-weight:500;font-size:clamp(35px,4.1vw,54px);letter-spacing:-.045em}h2{font-size:clamp(23px,2.5vw,30px)}h3{font-size:19px}p+p{margin-top:12px}.lede{font-size:17px;line-height:1.55;color:var(--muted);max-width:800px;margin:12px 0 24px}.fine,small{color:var(--muted);font-size:13px;line-height:1.55}.fine strong{color:var(--ink)}.grid{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(310px,1fr);gap:18px;align-items:stretch}.half{grid-template-columns:repeat(2,minmax(0,1fr))}.panel{background:var(--card);border:1px solid var(--rule);border-radius:17px;padding:23px;min-width:0}.night{background:var(--deep);color:white;border-color:var(--deep)}.night .fine,.night .tiny{color:#bbd4ce}.night .gain{color:var(--mint)}.night .loss{color:#ffb691}.gain{color:var(--teal)}.loss{color:var(--loss)}.chart{display:block;width:100%;height:255px;margin:6px 0;touch-action:pan-y}.legend{gap:15px;font-size:12px;color:var(--muted)}.key:before{content:"";display:inline-block;vertical-align:middle;margin-right:6px;height:3px;width:14px;background:var(--c);border-radius:2px}.receipt{margin:15px 0 0}.receipt>div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:8px 0;border-bottom:1px solid var(--rule);font-size:14px}.receipt dt{color:var(--muted)}dd{margin:0;text-align:right;font-weight:630}.night .receipt>div{border-color:#ffffff26}.night .receipt dt{color:#cadaD6}.amount{font-weight:650;font-size:32px;letter-spacing:-1px}.endline{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:13px}.pad{margin-top:18px}.actions{margin-top:20px}.spaced{margin-top:36px}.helper{padding:18px 20px;border-radius:11px;border-left:4px solid #2b907a;background:#e5f1e9;font-size:15px}.warn{border-color:#c77a39;background:#fbefdc}.number{color:var(--teal);font:600 14px var(--mono);margin-right:14px}details{background:#fff;border:1px solid var(--rule);border-radius:13px;margin-top:10px;overflow:hidden}summary{position:relative;list-style:none;padding:18px 46px 18px 21px;font-weight:660;letter-spacing:-.2px}summary::-webkit-details-marker{display:none}summary:after{content:"+";position:absolute;right:20px;top:16px;font-size:20px;font-weight:400;color:var(--teal)}details[open] summary:after{content:"−"}details[open] summary{border-bottom:1px solid var(--rule)}.body{padding:19px 24px 22px;max-width:910px}.body p,.body ul,.body ol{max-width:82ch}.body li+li,li+li{margin-top:8px}ul,ol{padding-left:22px;margin:10px 0}.body h3{margin:18px 0 9px}.body p,.body li{font-size:15px}.body .helper{margin-top:15px}.intro{margin:8px 0 17px;color:var(--muted)}.block{display:block}.controls{display:flex;align-items:flex-end;gap:15px 22px;flex-wrap:wrap}.controls>div{min-width:0}.label{display:block;color:var(--muted);margin-bottom:6px}.seg{display:flex;flex-wrap:wrap;gap:5px}.seg button{font-size:13px;padding:10px 13px}.control{border-radius:8px;border:1px solid #b9cac1;padding:10px 11px;background:#fff;max-width:100%;min-width:0}select.control{font-size:14px;font-weight:550}input.control{width:100%;font-size:17px}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:20px 0 16px}.stat{padding:15px 18px;border-radius:12px;background:white;border:1px solid var(--rule);min-width:0}.stat b{display:block;font-size:27px;font-weight:650;line-height:1.28;letter-spacing:-.9px;margin:4px 0}.stat small{display:block}.data{border-collapse:collapse;width:100%;font-size:14px;white-space:nowrap}.data td,.data th{padding:11px 12px;text-align:right;border-bottom:1px solid var(--rule)}.data td:first-child,.data th:first-child{text-align:left;padding-left:0}.data th{font-size:12px;color:var(--muted);font-weight:600}.data td:last-child,.data th:last-child{padding-right:0}.scroll{overflow-x:auto;max-width:100%}.data button{padding:4px 10px;color:var(--teal)}.data tr.picked{background:#ecf6ef}.readout{font:12.5px/1.5 var(--mono);min-height:21px;color:var(--muted)}.check{font-size:14px;display:inline-flex;align-items:center;gap:7px}.check input{accent-color:var(--teal);width:17px;height:17px;margin:0}.night input{accent-color:#9bf0c5}.riskform{display:grid;grid-template-columns:1fr 1fr;gap:17px;margin-top:22px}.riskform label{font-size:13px;font-weight:600}.riskform input{margin-top:5px;font-weight:450}.riskform .wide{grid-column:1/-1}.riskform .range{width:100%;accent-color:var(--teal)}.riskform output{float:right}.mono,code,pre{font-family:var(--mono)}code{font-size:.92em;overflow-wrap:anywhere}pre{background:#eff4ef;color:#114e49;border-radius:9px;padding:14px 16px;font-size:14px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.6}.item{display:grid;grid-template-columns:36px 1fr;gap:14px}.item+.item{margin-top:24px}.circle{display:grid;place-items:center;align-self:start;width:36px;height:36px;border-radius:50%;background:#dceee4;color:var(--teal);font:600 14px var(--mono)}.item p,.item li{font-size:15px}.item h3{padding:6px 0 10px}.source{font-size:14px}.source a{font-weight:550}.bottom{border-top:1px solid var(--rule);padding:20px 0 34px}.bottom .fine{max-width:72ch}.btnlink{background:transparent;border:0;color:var(--teal);padding:5px 0;text-decoration:underline;text-underline-offset:3px}.switches{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}.trade-nav{display:flex;align-items:center;gap:7px;max-width:100%}.trade-nav button{padding:8px 13px}.trade-nav select{min-width:0;max-width:100%}.nojs{background:#fcf1d3;padding:14px;margin:10px 0}.numbertext{font-size:14px;color:var(--muted)}
+@media(max-width:880px){.grid{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.wrap{padding:0 24px}.receipt{margin-top:12px}.chart{height:240px}.night .endline{margin-bottom:8px}}
+@media(max-width:620px){.wrap{padding:0 16px}.brandline{min-height:61px}.brand{font-size:18px;gap:7px}.brand svg{width:27px}.tag{font-size:10px;letter-spacing:.5px;padding:4px 8px}nav{justify-content:space-between;gap:4px}nav .num{display:none}nav button{font-size:13.5px;padding:13px 0 11px}main{padding:26px 0 34px}.lede{font-size:15.5px;margin:10px 0 18px}.panel{padding:17px;border-radius:13px}.chart{height:222px}.grid{gap:12px}.spaced{margin-top:29px}.stats{gap:8px}.stat{padding:13px}.stat b{font-size:23px}.stat .tiny{font-size:10.5px;letter-spacing:.45px}.stat small{font-size:12px}.body{padding:15px 17px}summary{padding:16px 34px 16px 15px;font-size:15px}summary:after{right:14px;top:13px}.number{margin-right:9px}.controls{gap:13px}.seg button{padding:10px 12px}.helper{font-size:14px;padding:15px}.legend{gap:10px;font-size:11px}.receipt>div{font-size:13.5px}.amount{font-size:29px}.item{gap:9px;grid-template-columns:27px 1fr}.item>div{min-width:0}.circle{width:27px;height:27px;font-size:12px}.item h3{padding-top:3px}.riskform{gap:12px}h3{font-size:18px}.actions button{width:100%}.trade-nav{width:100%}.trade-nav select{flex:1}.readout{font-size:11.5px}.data{font-size:13px}.data td,.data th{padding:9px 8px}.switches .fine{font-size:12.5px}}
+@media(max-width:375px){.tag{font-size:9px}.brand{font-size:16px}nav button{font-size:12px}.wrap{padding:0 12px}.stat b{font-size:21px}.riskform{grid-template-columns:1fr}.seg button{padding:9px}.tiny{font-size:10px}.receipt>div{font-size:13px}}
+@media print{body{background:#fff;font-size:11pt}.wrap{padding:0;max-width:none}header,.night{background:#fff;color:var(--ink)}button,nav,.tag{display:none}details{break-inside:avoid}.panel{break-inside:avoid}.night .fine,.night .tiny,.night .receipt dt,.night .gain,.night .loss{color:var(--ink)}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="brandline"><div class="brand"><svg viewBox="0 0 36 36" aria-hidden="true"><rect x="1" y="1" width="34" height="34" fill="#b0edcf" rx="9"/><g stroke="#0e3738" stroke-width="1.7"><path d="M10 14v14M18 7v19M26 9v12"/><path stroke-width="4.6" d="M10 18v6M18 12v10M26 12v5"/></g></svg>Crypto Trading Lab</div><span class="tag">Paper only</span></div>
+<nav aria-label="Chapters"><button data-go="start" class="active"><span class="num">01</span>Start here</button><button data-go="test"><span class="num">02</span>Backtest</button><button data-go="risk"><span class="num">03</span>Risk lab</button><button data-go="run"><span class="num">04</span>Run the bot</button></nav>
+</div></header>
+<div class="wrap"><noscript><p class="nojs">Open this saved file in a browser with JavaScript enabled for the trading examples, charts and calculators. The reading lessons below still work.</p></noscript>
+<main>
+<section id="start" class="page">
+<p class="kicker">Lesson one &nbsp; / &nbsp; Bitcoin in US dollars</p>
+<h1 id="headline">Bitcoin rose. Why did we lose money?</h1>
+<p class="lede" id="lead">We bought a fraction of a bitcoin with practice money, then sold it for a higher price. Compare the gain with what we paid to make both trades.</p>
+<div id="lessonExample">
+<div class="grid">
+<div class="panel"><div class="between"><h3>BTC/USD <span class="numbertext" id="firstDates"></span></h3><span class="tiny" id="firstLabel">Daily prices</span></div>
+<svg class="chart" id="introChart" aria-label="Bitcoin prices during the example trade" role="img"></svg>
+<p class="fine" id="firstCaption"></p></div>
+<div class="panel night"><div class="between"><h3>Trade receipt</h3><label class="check"><input id="include" type="checkbox" checked> Include fees</label></div>
+<div id="receipt" aria-live="polite"><p class="pad">Open the downloaded report in a browser with JavaScript enabled to see the trade amounts and toggle the fees.</p></div></div>
+</div>
+<div class="helper pad" id="takeaway"></div>
+</div>
+<div class="actions"><button class="primary" data-go="test">Explore the backtest &nbsp; →</button><button class="secondary" id="read">Learn the basics first</button></div>
+<div id="course" class="spaced">
+<h2>Your first four weeks</h2><p class="intro">Work at your own pace. Every exercise uses imaginary money. Finishing a lesson doesn't establish that a strategy is profitable.</p>
+<details id="basics"><summary><span class="number">01</span>Week 1 · Learn what you are buying</summary><div class="body">
+<p><strong>Bitcoin</strong> is a digital asset. A blockchain is a shared record of transactions. An exchange matches buyers with sellers. A wallet manages the private keys that let its owner move assets. A trade on an exchange can change the balances it records for you without immediately sending funds on a blockchain.</p>
+<p><strong>Read a pair from left to right.</strong> In BTC/USD, BTC is the asset and USD is the currency used to price it. At a hypothetical $50,000 per bitcoin, $50 buys 0.001 BTC before costs. A rise to $52,000 makes that holding worth $52. A fall to $48,000 makes it worth $48.</p>
+<p>ETH is the native asset of Ethereum. USDT and USDC are stablecoins that aim to track the US dollar. Their prices can move away from $1. BTC/USDT adds stablecoin exposure. This bot uses a simulated USD balance and historical BTC/USD quotes. It performs no currency conversion.</p>
+<p><strong>Spot trading</strong> exchanges one asset for another. The practice bot can own a fraction of BTC or sit in cash. It can hold one position at a time. <strong>Short selling</strong> seeks to profit from a fall. <strong>Futures</strong> give exposure through contracts. Leverage magnifies losses and can trigger a forced sale called liquidation. We leave borrowing, short selling and derivatives out of these lessons.</p>
+<div class="helper"><strong>Try it.</strong> A $20 purchase rises by 5%. Work out the new value before fees. Then find what remains after a 5% fall from that new value. The answers are $21 and $19.95. Equal percentage moves start from different amounts.</div>
+</div></details>
+<details><summary><span class="number">02</span>Week 1 · Read prices and place a pretend order</summary><div class="body">
+<p>A <strong>candle</strong> records the first trade (open), highest trade (high), lowest trade (low) and last trade (close) in an interval. The thicker body connects the open and close. The thin line shows the full range. A green candle here closed at or above its open. A red one closed below. Volume measures how much changed hands.</p>
+<p>The <strong>bid</strong> is the highest current buying price. The <strong>ask</strong> is the lowest selling price. The gap is the <strong>spread</strong>. With a $100 bid and $101 ask, buying one unit at $101 and immediately selling at $100 loses $1 before fees. Thin liquidity means less available to trade near those prices.</p>
+<ul><li>A <strong>market order</strong> seeks immediate execution against available offers. Its actual execution price, called the fill, can differ from the price you expected. That difference is slippage.</li><li>A <strong>limit order</strong> sets the highest price you will pay or lowest you will accept. It might fill in part or never fill.</li><li>A <strong>stop</strong> triggers an exit attempt. A quick drop can produce a worse fill than the trigger. A stop-limit can go unfilled.</li><li>A <strong>maker</strong> adds an order that rests in the order book. A <strong>taker</strong> trades against orders already there. Fees can vary with the venue, product and your volume.</li></ul>
+<p>The chart uses UTC. A daily bar starting at midnight UTC starts at 03:00 in Kenya. The current candle can change until it closes. Buying on a temporary crossover can be very different from waiting for a confirmed close.</p>
+<div class="helper"><strong>Try it.</strong> Toggle “Include fees” above. The two execution prices stay fixed. A fee is charged independently on the value bought and the value sold.</div>
+</div></details>
+<details><summary><span class="number">03</span>Week 2 · Follow one decision from signal to sale</summary><div class="body">
+<p><strong>What the bot is testing.</strong> A sustained move up might continue long enough to cover losses and trading costs. A short moving average responds more quickly than a long one. Repeated reversals in a sideways market can produce many small losses.</p>
+<ol id="rulesText"></ol>
+<p>For a simple example, five closing prices of 98, 99, 100, 101 and 102 have an average of 100. The most recent two average 101. To know whether the shorter average just crossed above the longer one, we also need the previous pair of averages.</p>
+<p>A stop can finish above the entry. If the price rises, the trailing stop can follow it up and close the position on a reversal. This strategy has no fixed profit target. Most candles can pass without a trade.</p>
+<div class="helper"><strong>Try it.</strong> In Backtest, inspect a losing trade and a profitable one if available. Find the two averages on the candle before entry, the initial stop and the final exit trigger. Explain all three in your own words.</div>
+</div></details>
+<details><summary><span class="number">04</span>Week 2 · Decide how much can be lost</summary><div class="body">
+<p><strong>Account value</strong> includes idle cash and the estimated amount from selling any open position. A change while you still hold the asset is unrealised. The result after closing is realised. <strong>Drawdown</strong> measures how far the account has fallen from its highest recorded value. An account that reaches KES 12,000 and later falls to KES 9,000 has a 25% drawdown. Recovering requires a 33.33% gain.</p>
+<p>Imagine a KES 10,000 practice account and a KES 50 planned loss. With a stop 5% below the entry, you could model a KES 1,000 position before costs. A wider stop calls for a smaller position to keep the same planned loss. Fees and slippage reduce the size further.</p>
+<p>A planned loss is an estimate. A price gap, unavailable market, partial execution or disconnected computer can make the actual loss larger. The Risk lab lets you model a gap.</p>
+<button class="btnlink" data-go="risk">Try the KES exercise →</button>
+</div></details>
+<details><summary><span class="number">05</span>Week 3 · Test the idea honestly</summary><div class="body">
+<p>A <strong>backtest</strong> applies fixed rules to old prices. <strong>Forward paper trading</strong> makes simulated decisions as new prices arrive. Both simplify execution. Compare a bot with leaving the balance in cash and with buying and holding, under comparable assumptions.</p>
+<p><strong>Expectancy</strong> is average profit or loss per completed trade after costs. Nine gains of $1 and one loss of $12 add up to a $3 loss. That strategy wins 90% of the time and still loses $0.30 per trade on average. A handful of trades cannot reliably establish a lasting advantage.</p>
+<p>Write your rules and the date of your experiment before reviewing the results. Use earlier data to develop the rule. Reserve later, unseen data for evaluation. Once you use a period to pick settings, it is no longer an independent test. Both year slices in this guide are available for learning, so treat them as examples. Compare different conditions and stress costs. Avoid choosing only the dates or coins that make results look good.</p>
+<p>Other bots use different assumptions. A grid repeatedly buys and sells at spaced levels but can accumulate losses in a persistent fall. A mean-reversion rule bets that a move will reverse. A scheduled purchase plan buys at set intervals regardless of price. None can guarantee a gain. Doubling after a loss can drain an account quickly.</p>
+<div class="helper"><strong>Try it.</strong> Select the hourly sample. Write down its result without costs, with base costs and with double costs. Check the number of trades, the fees and the worst drawdown. Do not annualise a short sample.</div>
+</div></details>
+<details><summary><span class="number">06</span>Week 4 · Keep a journal and review failures</summary><div class="body">
+<p>Start a fresh paper session on your laptop. Write down the configuration, time frame and reason for each rule. Record missed quotes and restarts. No trade can be a correct result. A daily strategy may have no new signal for weeks.</p>
+<p>Review the saved log. For every position, record the signal time, fill time, quantity, stop, cash committed, expected loss, actual net result and what differed from the plan. Record trades that were skipped because of the spread, delayed data or a pause after an exit. Keep a dated note of any change you make.</p>
+<p><strong>Review criteria.</strong> Can you reproduce the cash balance from individual fills? Explain the worst loss? Recover cleanly from a restart? Show that the results survive higher costs, varied market conditions and genuinely unseen data? If any answer is unclear, keep investigating in simulation. A positive test alone is insufficient evidence for risking money.</p>
+<button class="btnlink" data-go="run">Open the Windows instructions →</button>
+</div></details>
+<details><summary><span class="number">07</span>Security, scams and the Kenyan context</summary><div class="body">
+<p><strong>No account is needed for these lessons.</strong> Keep rent, fees, family needs, emergency savings, borrowed money and other people's funds out of trading. Crypto can lose most or all of its value. Someone promising a fixed daily profit, demanding a fee to release your winnings or asking for remote control of your phone is a reason to stop.</p>
+<p>An exchange that holds assets can fail, freeze withdrawals or be hacked. With self-custody, losing control of a private key or recovery phrase can permanently cost you your assets. Never share a seed phrase, one-time code or API secret. Use unique passwords and strong multi-factor authentication. Check the exact domain independently. Never give a trading bot withdrawal access. Even a key limited to trading can lose funds.</p>
+<p>The Central Bank of Kenya and the Capital Markets Authority described the licensing framework for virtual asset providers in their joint notice of 13 November 2026. Verify the specific legal entity and service with the relevant regulator before considering a provider. A public price feed does not establish that a platform holds a Kenyan licence. This guide makes no such claim.</p>
+<p>Keep records of any real transactions, fees and their KES values. Ask KRA or a qualified Kenyan tax professional how the current rules apply to you. The simulation omits taxes, currency conversion, deposits, transfers, withdrawals and interest on idle cash.</p>
+</div></details>
+</div>
+</section>
+<section class="page" id="test" hidden>
+<p class="kicker">Historical simulation &nbsp; / &nbsp; BTC/USD</p>
+<h1>How did the bot perform?</h1>
+<p class="lede">Start with $1,000 of practice money. Switch the period and trading costs, then inspect the trades behind the result.</p>
+<div class="controls">
+<div><label class="label" for="period">Price history</label><select id="period" class="control"></select></div>
+<div><span class="label">Costs on each purchase and sale</span><div class="seg" id="fees"><button data-cost="free">No costs</button><button data-cost="base" class="selected">Base costs</button><button data-cost="double">Double costs</button></div></div>
+</div>
+<p class="fine pad" id="assumptions"></p>
+<div class="stats" id="stats" aria-live="polite"></div>
+<div class="panel">
+<div class="between"><h3>What $1,000 became</h3><label class="check"><input type="checkbox" id="allhold"> Show 100% BTC</label></div>
+<div class="legend pad" id="equityKeys"></div>
+<svg class="chart" id="equityChart" role="img" aria-label="Comparison of the bot, holding bitcoin and uninvested cash"></svg>
+<p id="chartReadout" class="readout"></p>
+<p class="fine" id="compare"></p>
+</div>
+<div class="grid pad">
+<div class="panel"><h3>What changed with costs?</h3><div class="scroll" id="costTable"></div><p class="fine pad">Each row reruns the strategy. Costs affect position sizes and can affect exits, so the difference between rows can exceed the fees paid. This is a historical exercise with simplified fills.</p></div>
+<div class="panel"><h3>Per completed trade</h3><dl class="receipt" id="perTrade"></dl><p class="fine pad" id="tradeNote"></p></div>
+</div>
+<div class="helper pad" id="conclusion"></div>
+<div id="trades">
+<div class="between spaced" id="tradeBlock"><h2>Inside one trade</h2><div class="trade-nav"><button aria-label="Previous trade" id="prev">←</button><select id="choice" class="control" aria-label="Trade to review"></select><button aria-label="Next trade" id="next">→</button></div></div>
+<div class="grid pad">
+<div class="panel"><div class="legend" id="priceKeys"></div><svg class="chart" role="img" id="priceChart" aria-label="BTC/USD candles, averages, entry and exit"></svg><p class="readout" id="inspect"></p><p class="fine pad" id="whyTrade"></p></div>
+<div class="panel"><h3 id="netTrade"></h3><dl class="receipt" id="detail"></dl><p class="fine pad" id="exitReason"></p></div>
+</div>
+<details class="pad"><summary>All trades in this test</summary><div class="body"><div id="ledger" class="scroll"></div><div class="actions"><button id="saveLedger" class="secondary">Save trades as CSV</button></div><p class="fine pad">Times identify candle starts in UTC. Intrabar exit times are unknown. Net results include the two fees. Fill prices already reflect slippage.</p></div></details>
+</div>
+<details><summary>How to interpret this simulation</summary><div class="body" id="method"></div></details>
+<div class="actions"><button class="primary" data-go="risk">Practise position sizing &nbsp; →</button><button class="secondary" data-go="start">Read the lessons</button></div>
+</section>
+<section class="page" id="risk" hidden>
+<p class="kicker">Practice in Kenyan shillings</p>
+<h1>How much would a loss cost?</h1>
+<p class="lede">Change a pretend balance, a loss budget and a stop. This separate exercise uses KES throughout. It never converts USD or changes the bot.</p>
+<div class="grid">
+<div class="panel">
+<div class="between"><h3>Build a pretend trade</h3><button class="btnlink" id="resetRisk">Reset example</button></div>
+<div class="riskform">
+<label class="wide">Practice balance in KES<input type="number" inputmode="decimal" min="1" max="100000000" step="any" class="control" id="balance" value="10000"></label>
+<label>Planned loss (%)<input type="number" inputmode="decimal" min="0.01" max="5" step="0.01" class="control" id="riskPct" value="0.5"></label>
+<label>Stop below fill (%)<input type="number" inputmode="decimal" min="0.01" max="90" step="0.01" class="control" id="distance" value="5"></label>
+<label>Fee per side (%)<input type="number" inputmode="decimal" min="0" max="5" step="0.05" class="control" id="feePct" value="0.8"></label>
+<label>Exit slippage (%)<input type="number" inputmode="decimal" min="0" max="5" step="0.05" class="control" id="slipPct" value="0.05"></label>
+<label class="wide">Extra drop past the stop <output id="gapVal">0%</output><input class="range" type="range" id="gap" min="0" max="30" step="1" value="0"></label>
+</div>
+<p class="fine pad">The entry is already filled. The stop distance and any extra drop are measured from that fill. The cap is 20% of the practice balance including the entry fee.</p></div>
+<div class="panel night" aria-live="polite"><p class="tiny">Cash committed, including fee</p>
+<div id="commit" class="amount gain"></div><div id="estimate"></div></div>
+</div>
+<div class="helper pad" id="riskLesson"></div>
+<div class="grid half pad">
+<div class="panel"><h3>Do it by hand</h3><p class="pad">Start with KES 10,000. Half a percent is KES 50. Ignoring costs, divide KES 50 by 0.05 for a position of KES 1,000 with a 5% stop.</p><p>With a fee on each side and an allowance for slippage, some of that KES 50 covers costs. The model shrinks the purchase to leave room for them.</p></div>
+<div class="panel"><h3>Now try a price gap</h3><p class="pad">Move the slider to 10%. With a 5% stop, the sale now takes place 15% below the entry before exit slippage. The quantity you already bought stays the same.</p><p>Write down the planned loss, the loss after the gap and the difference. A stop is a trigger. It cannot guarantee the price.</p></div>
+</div>
+<details><summary>See the fee calculation</summary><div class="body">
+<p>Let <em>f</em> be the fee rate, <em>s</em> the exit slippage rate and <em>d</em> the stop distance. Use decimal fractions, so 0.8% becomes 0.008. Each shilling of BTC at the entry fill costs 1 + <em>f</em> shillings to buy.</p>
+<pre>Loss per shilling of BTC = (1 + f) − (1 − d)(1 − s)(1 − f)
+BTC value at entry = smaller of
+  loss budget ÷ loss per shilling
+  20% of balance ÷ (1 + f)
+Cash committed = BTC value × (1 + f)</pre>
+<p>To model a gap, add the gap fraction to <em>d</em> for the exit only. This calculator uses continuous amounts. The Python simulation rounds BTC quantity down to eight decimals.</p></div></details>
+<div class="actions"><button class="primary" data-go="run">Run the practice bot &nbsp; →</button><button class="secondary" data-go="test">Back to the results</button></div>
+</section>
+<section class="page" id="run" hidden>
+<p class="kicker">Windows &nbsp; / &nbsp; Python 3.10 or later</p>
+<h1>Run the practice bot</h1>
+<p class="lede">The report works by itself. To run the Python code, extract the companion ZIP on your laptop. It uses the Python standard library. There is no sign-in, wallet or order submission.</p>
+<div class="grid"><div class="panel">
+<div class="item"><div class="circle">1</div><div><h3>Open the folder in PowerShell</h3><p>In File Explorer, right-click the ZIP, choose <strong>Extract All</strong>, then open the folder containing <code>bot.py</code>. Click the address bar, type <code>powershell</code> and press Enter.</p><pre>python --version</pre><p>If Windows cannot find Python, try <code>py -3 --version</code> and use <code>py -3</code> in place of <code>python</code> below. If needed, install Python 3.10 or later from <a href="https://www.python.org/downloads/windows/">python.org</a>. Reopen PowerShell.</p></div></div>
+<div class="item"><div class="circle">2</div><div><h3>Test the code, then replay prices</h3><pre>python -m unittest -v
+python bot.py</pre><p>The first command runs local checks. The second writes an interactive guide and CSV files in <code>runs\lessons</code>. Open the report there. The base daily result should be $984.04 from $1,000. All of this works offline.</p></div></div>
+<div class="item"><div class="circle">3</div><div><h3>Change one assumption</h3><pre>python bot.py backtest --minutes 60 --fee-pct 0.4 --name lower_fee</pre><p>Compare <code>runs\experiment_lower_fee</code> with the base hourly test. Record each result before trying another change. Reusing an experiment name replaces its report and CSV files.</p></div></div>
+<div class="item"><div class="circle">4</div><div><h3>Optionally follow new prices</h3><p>These commands use the internet. The first checks one public quote. The second starts a separate paper session, sampling roughly once per minute and looking for new hourly signals.</p><pre>python bot.py watch --once --session check
+python bot.py watch --session lesson</pre><p>Keep the laptop awake and connected to observe the feed. Stop with <strong>Ctrl+C</strong>. Resume with the same command. To save your journal after stopping, run the following command.</p><pre>python bot.py export --session lesson</pre><p>Open <code>runs\paper_lesson_60.csv</code> in Excel. The SQLite file beside it preserves the position, account and log. Use a different session name for a fresh exercise. Keep only one watcher running for each session.</p></div></div>
+</div>
+<aside><div class="panel night"><h3>What happens while it runs?</h3><p class="pad">The bot starts in cash. A waiting message means there has been no eligible new signal. It will never use old trades to give your new account a fictional gain.</p><p>It watches the public bid for a stop, uses the ask for paper purchases and adds the example slippage and fees. The open candle is ignored for signals. This differs from the backtest, which uses historical opens and lows.</p><p class="fine pad">No paper positions are monitored while the process is off. Starting this guide does not run a background service.</p></div>
+<div class="helper warn pad"><strong>When data stops</strong><p class="pad">Bad or stale responses cause no fill. If valid observations are more than three minutes apart, the next valid quote closes an existing paper position at the then-current simulated bid with slippage, or skips stale entries if flat. A stop may have been missed.</p></div>
+<div class="panel pad"><h3>Read the code in order</h3><ol><li><code>engine.py</code> contains the signal, sizing, wallet and backtest.</li><li><code>market.py</code> checks public prices and saves the forward log.</li><li><code>bot.py</code> handles commands and builds the report.</li><li><code>test_bot.py</code> checks for mistakes using local data.</li></ol><p class="fine">The template is for the report generator. Open the generated guide to see the data.</p></div></aside>
+</div>
+<details><summary>What the safeguards can and cannot do</summary><div class="body">
+<p>The paper watcher checks for missing candles, old response dates and invalid quotes. It skips entries when the spread exceeds 0.20% of the bid. It never buys twice on a single close. Each accepted observation and account change is stored together. The drawdown halt stays locked for that session.</p>
+<p>Historical stops assume the stated trigger can be filled with modelled slippage unless the candle opens beyond it. Paper stops only check sampled bids. Between samples, a price can fall below a stop and recover unseen. The public quote is a snapshot. The watch mode cannot verify the exact age of every quote or the quantity that would actually fill.</p>
+<p>There is no real-money switch. A real execution system would also need order acknowledgements, partial fills, venue rules, balance reconciliation, independent monitoring, security review, regulatory checks and emergency controls. These are outside the practice project.</p>
+</div></details>
+<div class="actions"><button class="primary" data-go="start">Return to the lessons</button><button class="secondary" data-go="test">Check the backtest</button></div>
+</section>
+<details class="spaced" id="sources"><summary>Sources, data and assumptions</summary>
+<div class="body source">
+<p><strong>Market data.</strong> The bundled examples use Kraken BTC/USD open, high, low and close prices retrieved on 23 December 2026. The active candle was removed. The daily file spans 2 January 2025 through 22 December 2026. The hourly file spans 23 November 2026 at 19:00 through 23 December at 18:00 UTC. These dates are candle starts. Each file contains 720 complete candles. Public endpoints roll forward. The frozen CSV files in the project reproduce the example.</p>
+<p><strong>Costs.</strong> The bundled base scenario uses 0.80% per trade side as an example of the first-tier spot taker fee visible on the Kraken Pro fees page at the time of the exercise. An extra adverse price adjustment of 0.05% on each side is a teaching assumption. Actual costs vary. The data source is used for practice and carries no recommendation to open an account. The simulation figures and thresholds are calculations or design choices for this exercise.</p>
+<ul>
+<li><a href="https://api.kraken.com/0/public/OHLC?pair=XBTUSD&amp;interval=1440">Rolling daily prices</a> · <a href="https://api.kraken.com/0/public/OHLC?pair=XBTUSD&amp;interval=60">Rolling hourly prices</a> · <a href="https://docs.kraken.com/api-reference/market-data/get-ohlc-data">Candle documentation</a> · <a href="https://www.kraken.com/pro/fees">Kraken Pro fees</a></li>
+<li><a href="https://www.kraken.com/learn/trade-orders">How orders work</a> · <a href="https://www.fidelity.com/learning-center/trading-investing/technical-analysis/technical-indicator-guide/sma">Moving averages</a> · <a href="https://www.fidelity.com/learning-center/trading-investing/technical-analysis/technical-indicator-guide/atr">True range</a> · <a href="https://www.cmegroup.com/education/courses/trade-and-risk-management/proper-position-size">CME on sizing positions</a></li>
+<li><a href="https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins-47">Investor.gov on backtests and performance claims</a> · <a href="https://www.cftc.gov/PressRoom/PressReleases/8854-24">CFTC on trading bot scams</a> · <a href="https://www.cftc.gov/LearnAndProtect/AdvisoriesAndArticles/understand_risks_of_virtual_currency.html">Virtual currency risks</a></li>
+<li><a href="https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins/crypto-asset-custody-basics-retail-investors-investor-bulletin-0">Investor.gov on custody</a> · <a href="https://www.elibrary.imf.org/view/journals/087/2025/009/article-A001-en.xml">IMF on stablecoins</a> · <a href="https://support.kraken.com/articles/api-key-security">API permissions</a></li>
+<li><a href="https://centralbank.go.ke/wp-content/uploads/page/CBK-CMA-Public-Notice-Operationalisation-of-the-VASP-Regulations-2026-.pdf">Kenyan regulators’ joint notice of 13 November 2026</a> · <a href="https://www.centralbank.go.ke/">CBK</a> · <a href="https://www.cma.or.ke/">CMA</a> · <a href="https://www.kra.go.ke/">KRA</a></li>
+</ul>
+<p>Sources open online. Reading, switching tests and using the calculator work offline. If charts are blank in a file preview, open the downloaded HTML in a browser.</p>
+</div></details>
+</main>
+<footer class="bottom between"><p class="fine">For learning with virtual funds. Market losses can exceed a planned stop. Historical results cannot tell you what you will earn.</p><span class="tiny">BTC/USD &nbsp; • &nbsp; Paper edition 1.0</span></footer>
+</div>
+<script id="results" type="application/json">{"bundled":false,"series":{"input":[[1797940800,45222.1,45506.0,45147.5,45179.8,null,null,null],[1797944400,45179.9,45230.0,45025.0,45104.5,null,null,null],[1797948000,45104.6,45476.2,45097.0,45438.8,null,null,null],[1797951600,45432.2,45597.0,45239.4,45517.7,null,null,null],[1797955200,45511.0,45602.1,45205.7,45319.2,null,null,null],[1797958800,45319.2,45323.7,44895.7,45000.0,null,null,null],[1797962400,45000.0,45273.1,44944.2,45252.6,null,null,null],[1797966000,45253.4,45522.1,45135.3,45388.6,null,null,null],[1797969600,45388.6,47035.0,45371.3,47005.4,null,null,null],[1797973200,47005.4,48170.4,46811.9,47978.9,null,null,null],[1797976800,47978.9,49500.0,47908.8,48696.1,null,null,null],[1797980400,48696.1,48730.9,47873.1,47965.6,null,null,null],[1797984000,47961.0,48079.8,47279.3,47435.5,null,null,null],[1797987600,47433.8,47540.9,47029.9,47175.1,null,null,null],[1797991200,47175.1,47466.8,46639.2,47413.2,null,null,null],[1797994800,47413.2,47449.9,46892.6,46986.8,null,null,null],[1797998400,46986.8,47343.3,46881.5,47179.8,null,null,null],[1798002000,47179.8,47200.0,46934.6,47055.9,null,null,null],[1798005600,47056.0,47239.6,47017.2,47213.4,null,null,null],[1798009200,47214.4,47445.4,47181.8,47384.7,null,null,null],[1798012800,47383.3,47416.2,47161.8,47236.5,null,null,null],[1798016400,47235.8,47374.4,47082.0,47114.1,null,null,null],[1798020000,47112.1,47325.8,46975.9,47154.6,null,null,null],[1798023600,47154.6,47237.1,47049.3,47186.6,null,null,null],[1798027200,47186.0,47358.7,47142.1,47192.9,null,null,null],[1798030800,47193.0,47289.7,46722.9,46839.0,null,null,null],[1798034400,46833.9,47004.5,46180.1,46539.3,null,null,null],[1798038000,46539.3,46900.0,46075.1,46619.7,null,null,null],[1798041600,46619.7,46895.1,46591.6,46695.0,null,null,null],[1798045200,46697.3,47085.0,46681.7,46884.5,null,null,null],[1798048800,46884.6,46974.4,46784.6,46866.1,46909.18,46761.33666667,368.94285714],[1798052400,46866.1,47097.0,46839.8,47031.5,46900.92,46825.57,368.35714286],[1798056000,47032.4,47313.1,46991.3,47139.7,46899.43,46882.26666667,375.45714286],[1798059600,47139.9,47145.8,46801.7,46913.2,46872.09,46928.78333333,381.20714286],[1798063200,46913.3,47214.0,46872.6,47011.4,46853.94,46985.19,387.42142857],[1798066800,47011.5,47089.7,46876.5,47004.6,46870.5,47052.01,381.76428571],[1798070400,47004.6,47115.1,46866.2,46971.6,46913.73,47109.31,374.55],[1798074000,46969.4,47171.6,46858.8,47059.1,46957.67,47164.99333333,383.47857143],[1798077600,47059.1,47214.7,47048.8,47114.7,46999.64,47168.63666667,379.85714286],[1798081200,47114.7,47149.8,46943.3,47112.2,47022.41,47139.74666667,354.12142857],[1798084800,47110.8,47233.8,47075.1,47140.4,47049.84,47087.89,306.57142857],[1798088400,47140.4,47834.0,47122.2,47687.5,47115.44,47078.62,298.49285714],[1798092000,47687.5,47915.1,47481.7,47573.8,47158.85,47083.23,307.77142857],[1798095600,47571.5,47827.0,47571.4,47757.9,47243.32,47102.65666667,297.22142857],[1798099200,47758.0,48234.8,47748.6,48029.3,47345.11,47123.19333333,318.39285714],[1798102800,48028.5,48308.8,47994.4,48197.6,47464.41,47163.55333333,322.47857143],[1798106400,48197.6,48348.1,48050.4,48178.5,47585.1,47196.84333333,320.75714286],[1798110000,48178.3,48425.9,48018.0,48271.2,47706.31,47237.35333333,325.31428571],[1798113600,48271.2,48500.0,48171.0,48448.2,47839.66,47278.51333333,324.42857143],[1798117200,48448.2,48702.8,48423.6,48539.8,47982.42,47317.01666667,329.14285714],[1798120800,48539.8,49094.6,48114.8,48999.6,48168.34,47375.78666667,381.35],[1798124400,48999.7,49858.2,48978.6,49337.7,48333.36,47449.90666667,421.83571429],[1798128000,49337.5,49918.9,49321.9,49757.3,48551.71,47536.66333333,452.62857143],[1798131600,49757.3,49854.6,49411.0,49577.2,48733.64,47616.35,469.56428571],[1798135200,49575.5,49581.3,48424.0,48658.4,48796.55,47665.2,540.89285714],[1798138800,48658.4,48686.9,48268.1,48350.7,48811.86,47715.59,519.96428571],[1798142400,48346.1,48621.6,48172.3,48569.5,48850.96,47783.26333333,521.1],[1798146000,48569.6,48583.8,48387.9,48569.9,48880.83,47848.27,516.83571429],[1798149600,48570.0,49461.2,48510.2,49012.0,48937.21,47925.50333333,550.03571429],[1798153200,49016.9,49338.4,48988.5,49183.0,49001.53,48002.12,552.57142857],[1798156800,49183.0,49384.1,49081.9,49307.6,49032.33,48083.50333333,552.89285714],[1798160400,49307.7,49571.8,49254.1,49525.5,49051.11,48166.63666667,546.45],[1798164000,49525.6,49619.7,49319.2,49339.7,49009.35,48239.97,544.41428571],[1798167600,49339.7,49443.7,49158.5,49339.8,48985.61,48320.85666667,544.84285714],[1798171200,49339.9,49377.0,49189.0,49319.8,49051.75,48397.80333333,488.28571429],[1798174800,49322.0,49809.1,49279.0,49661.8,49182.86,48486.37666667,463.32142857],[1798178400,49670.7,49785.0,49644.7,49708.1,49296.72,48577.59333333,430.7],[1798182000,49708.1,50314.0,49380.3,49820.7,49421.8,48669.64666667,465.70714286],[1798185600,49812.1,50091.9,49544.1,50052.9,49525.89,48767.58666667,422.17142857],[1798189200,50043.8,50488.0,49921.6,50344.5,49642.04,48875.33,432.71428571],[1798192800,50342.6,50937.2,50227.0,50387.5,49750.03,48983.56666667,451.35],[1798196400,50387.8,50400.0,50092.1,50312.1,49828.69,49071.05333333,459.35],[1798200000,50312.1,50398.7,50148.9,50242.8,49919.0,49160.02,409.26428571],[1798203600,50242.8,50242.8,49387.0,49742.4,49959.26,49226.17,445.4],[1798207200,49742.4,49854.5,49329.9,49446.7,49971.95,49273.41666667,461.28571429],[1798210800,49446.7,49499.8,49105.0,49432.0,49948.97,49314.56333333,466.79285714],[1798214400,49432.0,49568.2,49312.3,49518.3,49929.99,49359.22333333,463.60714286],[1798218000,49518.3,49529.8,49260.0,49367.8,49884.7,49395.77666667,462.50714286],[1798221600,49367.8,49507.1,49313.6,49463.9,49825.8,49429.63333333,462.9],[1798225200,49463.9,49499.2,49338.3,49420.9,49733.44,49459.00333333,436.52857143],[1798228800,49421.0,49463.2,49245.3,49362.2,49630.91,49471.09,442.07142857],[1798232400,49362.2,50023.8,49362.2,49790.3,49578.73,49486.17666667,422.63571429],[1798236000,49790.2,51340.0,49623.1,49911.3,49545.58,49491.31,506.14285714],[1798239600,49896.5,50064.3,49808.1,49864.7,49557.81,49500.89333333,483.98571429],[1798243200,49864.8,50007.2,49674.7,49872.6,49600.4,49541.36666667,457.00714286],[1798246800,49876.3,50044.1,49755.0,49968.8,49654.08,49595.30333333,455.66428571],[1798250400,49968.9,50085.4,49430.1,49499.5,49652.2,49626.30333333,484.62857143],[1798254000,49494.7,49570.0,48735.8,48981.0,49613.52,49640.00666667,483.08571429],[1798257600,48981.0,49065.2,48709.4,49052.6,49572.39,49641.36,471.02857143],[1798261200,49052.6,49088.8,48869.5,48967.7,49527.07,49634.18333333,458.49285714],[1798264800,48967.8,49022.4,48883.5,48927.3,49483.58,49621.50666667,450.13571429]]},"windows":[{"label":"Local CSV \u00b7 Hourly","dataset":"input","scenarios":{"base":{"start":1798052400,"end":1798264800,"bars":60,"step":3600,"equity":1001.24717652,"ret":0.00124718,"maxdd":0.00334825,"fees":2.80034038,"slip":0.17502233,"halted":false,"count":1,"wins":1,"losses":0,"avgwin":1.24717652,"avgloss":null,"expectancy":1.24717652,"hold":0.0263826,"partial":0.00527652,"active":13,"events":[{"t":1798092000,"side":"BUY","reason":"Cross up","price":47711.34375,"fee":1.38398012,"pnl":null,"cash":825.61850435,"opened":1798092000,"qty":0.00362592,"entry":47711.34375,"paid":174.38149565,"initial":47114.35803571,"stop":47114.35803571,"risk_usd":4.99999883,"entry_fee":1.38398012},{"t":1798135200,"side":"SELL","reason":"Stop","price":48827.61683571,"fee":1.41636026,"pnl":1.24717652,"cash":1001.24717652,"opened":1798092000,"qty":0.00362592,"entry":47711.34375,"paid":174.38149565,"initial":47114.35803571,"stop":48852.04285714,"risk_usd":4.99999883,"entry_fee":1.38398012}],"curve":[[1798052400,1000.0,997.32261236,986.61306182,0.0,null],[1798056000,1000.0,997.77656996,988.8828498,0.0,null],[1798059600,1000.0,996.8262798,984.131399,0.0,null],[1798063200,1000.0,997.23828198,986.1914099,0.0,null],[1798066800,1000.0,997.2097523,986.04876148,0.0,null],[1798070400,1000.0,997.07129943,985.35649713,0.0,null],[1798074000,1000.0,997.43840931,987.19204656,0.0,null],[1798077600,1000.0,997.67168142,988.35840711,0.0,null],[1798081200,1000.0,997.66119257,988.30596284,0.0,null],[1798084800,1000.0,997.77950684,988.89753419,0.0,null],[1798088400,1000.0,1000.07488762,1000.3744381,0.0,null],[1798092000,996.6517475,999.59785455,997.98927273,0.00334825,47114.35803571],[1798095600,997.31360802,1000.37025375,1001.85126873,0.00268639,47163.45714286],[1798099200,998.28932201,1001.50892372,1007.54461861,0.00171068,47392.51428571],[1798102800,998.89437973,1002.21503336,1011.07516682,0.00110562,47552.64285714],[1798106400,998.82571304,1002.13489852,1010.67449261,0.00117429,47552.64285714],[1798110000,999.15898013,1002.52382522,1012.61912611,0.00084102,47620.57142857],[1798113600,999.79531534,1003.26643608,1016.33218038,0.00020468,47799.34285714],[1798117200,1000.1246278,1003.65074768,1018.25373841,0.0,47881.51428571],[1798120800,1001.7776613,1005.57985769,1027.89928843,0.0,48236.9],[1798124400,1002.99316941,1006.99837028,1034.99185142,0.0,48494.02857143],[1798128000,1004.50167932,1008.75881952,1043.79409759,0.0,48852.04285714],[1798131600,1003.85419925,1008.00320249,1040.01601243,0.00064458,48852.04285714],[1798135200,1001.24717652,1004.14833891,1020.74169455,0.00323992,null],[1798138800,1001.24717652,1002.85737078,1014.28685388,0.00323992,null],[1798142400,1001.24717652,1003.77535527,1018.87677633,0.00323992,null],[1798146000,1001.24717652,1003.77703348,1018.88516742,0.00323992,null],[1798149600,1001.24717652,1005.6318824,1028.15941201,0.00323992,null],[1798153200,1001.24717652,1006.34932001,1031.74660004,0.00323992,null],[1798156800,1001.24717652,1006.87208448,1034.36042242,0.00323992,null],[1798160400,1001.24717652,1007.78629299,1038.93146494,0.00323992,null],[1798164000,1001.24717652,1007.00676137,1035.03380684,0.00323992,null],[1798167600,1001.24717652,1007.00718092,1035.03590461,0.00323992,null],[1798171200,1001.24717652,1006.92327009,1034.61635046,0.00323992,null],[1798174800,1001.24717652,1008.3581453,1041.7907265,0.00323992,null],[1798178400,1001.24717652,1008.55239887,1042.76199437,0.00323992,null],[1798182000,1001.24717652,1009.02481685,1045.12408426,0.00323992,null],[1798185600,1001.24717652,1009.9990216,1049.995108,0.00323992,null],[1798189200,1001.24717652,1011.22244152,1056.11220758,0.00323992,null],[1798192800,1001.24717652,1011.4028498,1057.01424901,0.00323992,null],[1798196400,1001.24717652,1011.08650597,1055.43252985,0.00323992,null],[1798200000,1001.24717652,1010.79575494,1053.9787747,0.00323992,null],[1798203600,1001.24717652,1008.69630595,1043.48152975,0.00323992,null],[1798207200,1001.24717652,1007.45568431,1037.27842157,0.00323992,null],[1798210800,1001.24717652,1007.39400985,1036.97004926,0.00323992,null],[1798214400,1001.24717652,1007.75608509,1038.78042544,0.00323992,null],[1798218000,1001.24717652,1007.12465609,1035.62328043,0.00323992,null],[1798221600,1001.24717652,1007.52784763,1037.63923814,0.00323992,null],[1798225200,1001.24717652,1007.34743934,1036.73719671,0.00323992,null],[1798228800,1001.24717652,1007.10116105,1035.50580526,0.00323992,null],[1798232400,1001.24717652,1008.89727239,1044.48636195,0.00323992,null],[1798236000,1001.24717652,1009.40493292,1047.02466459,0.00323992,null],[1798239600,1001.24717652,1009.20942068,1046.04710341,0.00323992,null],[1798243200,1001.24717652,1009.24256546,1046.2128273,0.00323992,null],[1798246800,1001.24717652,1009.64617656,1048.23088278,0.00323992,null],[1798250400,1001.24717652,1007.67720891,1038.38604454,0.00323992,null],[1798254000,1001.24717652,1005.50182061,1027.50910307,0.00323992,null],[1798257600,1001.24717652,1005.80222139,1029.01110695,0.00323992,null],[1798261200,1001.24717652,1005.44601991,1027.23009956,0.00323992,null],[1798264800,1001.24717652,1005.27652003,1026.38260016,0.00323992,null]],"rules":{"capital":1000.0,"fast":10,"slow":30,"ranges":14,"multiple":2,"fee":0.008,"slip":0.0005,"risk":0.005,"cap":0.2,"dd_limit":0.05,"cooldown":3}},"free":{"start":1798052400,"end":1798264800,"bars":60,"step":3600,"equity":1004.88405781,"ret":0.00488406,"maxdd":0.00376395,"fees":0.0,"slip":0.0,"halted":false,"count":1,"wins":1,"losses":0,"avgwin":4.88405781,"avgloss":null,"expectancy":4.88405781,"hold":0.04398062,"partial":0.00879612,"active":13,"events":[{"t":1798092000,"side":"BUY","reason":"Cross up","price":47687.5,"fee":0.0,"pnl":null,"cash":800.00005562,"opened":1798092000,"qty":0.00419397,"entry":47687.5,"paid":199.99994438,"initial":47090.51428571,"stop":47090.51428571,"risk_usd":2.50374018,"entry_fee":0.0},{"t":1798135200,"side":"SELL","reason":"Stop","price":48852.04285714,"fee":0.0,"pnl":4.88405781,"cash":1004.88405781,"opened":1798092000,"qty":0.00419397,"entry":47687.5,"paid":199.99994438,"initial":47090.51428571,"stop":48852.04285714,"risk_usd":2.50374018,"entry_fee":0.0}],"curve":[[1798052400,1000.0,1000.70584068,1003.52920341,0.0,null],[1798056000,1000.0,1001.16758168,1005.83790842,0.0,null],[1798059600,1000.0,1000.20099816,1001.00499081,0.0,null],[1798063200,1000.0,1000.6200644,1003.10032198,0.0,null],[1798066800,1000.0,1000.59104555,1002.95522777,0.0,null],[1798070400,1000.0,1000.45021881,1002.25109407,0.0,null],[1798074000,1000.0,1000.82362305,1004.11811523,0.0,null],[1798077600,1000.0,1001.06089476,1005.30447381,0.0,null],[1798081200,1000.0,1001.05022607,1005.25113035,0.0,null],[1798084800,1000.0,1001.17056892,1005.85284459,0.0,null],[1798088400,1000.0,1003.50530554,1017.5265277,0.0,null],[1798092000,999.52314561,1003.02009342,1015.10046708,0.00047685,47090.51428571],[1798095600,1000.29525549,1003.80573592,1019.02867958,0.0,47163.45714286],[1798099200,1001.43349895,1004.96392915,1024.81964576,0.0,47392.51428571],[1798102800,1002.1393441,1005.68214552,1028.41072758,0.0,47552.64285714],[1798106400,1002.05923927,1005.60063671,1028.00318354,7.993e-05,47552.64285714],[1798110000,1002.44802029,1005.99623182,1029.98115909,0.0,47620.57142857],[1798113600,1003.19035298,1006.75157523,1033.75787616,0.0,47799.34285714],[1798117200,1003.57452063,1007.14247612,1035.71238059,0.0,47881.51428571],[1798120800,1005.50290804,1009.10466201,1045.52331003,0.0,48236.9],[1798124400,1006.92088929,1010.54749595,1052.73747976,0.0,48494.02857143],[1798128000,1008.68067911,1012.33812927,1061.69064633,0.0,48852.04285714],[1798131600,1007.92534511,1011.56955667,1057.84778337,0.00074883,48852.04285714],[1798135200,1004.88405781,1007.64859888,1038.2429944,0.00376395,null],[1798138800,1004.88405781,1006.33549623,1031.67748116,0.00376395,null],[1798142400,1004.88405781,1007.26922018,1036.34610091,0.00376395,null],[1798146000,1004.88405781,1007.27092717,1036.35463587,0.00376395,null],[1798149600,1004.88405781,1009.15757872,1045.78789359,0.00376395,null],[1798153200,1004.88405781,1009.88731727,1049.43658636,0.00376395,null],[1798156800,1004.88405781,1010.4190449,1052.09522448,0.00376395,null],[1798160400,1004.88405781,1011.34892812,1056.74464058,0.00376395,null],[1798164000,1004.88405781,1010.55603091,1052.78015453,0.00376395,null],[1798167600,1004.88405781,1010.55645765,1052.78228826,0.00376395,null],[1798171200,1004.88405781,1010.47110811,1052.35554057,0.00376395,null],[1798174800,1004.88405781,1011.93058522,1059.6529261,0.00376395,null],[1798178400,1004.88405781,1012.1281694,1060.64084701,0.00376395,null],[1798182000,1004.88405781,1012.6086873,1063.04343651,0.00376395,null],[1798185600,1004.88405781,1013.59959544,1067.99797722,0.00376395,null],[1798189200,1004.88405781,1014.84399171,1074.21995856,0.00376395,null],[1798192800,1004.88405781,1015.02749322,1075.1374661,0.00376395,null],[1798196400,1004.88405781,1014.70572546,1073.5286273,0.00376395,null],[1798200000,1004.88405781,1014.40998931,1072.04994655,0.00376395,null],[1798203600,1004.88405781,1012.27454386,1061.3727193,0.00376395,null],[1798207200,1004.88405781,1011.01265094,1055.06325468,0.00376395,null],[1798210800,1004.88405781,1010.94991902,1054.74959512,0.00376395,null],[1798214400,1004.88405781,1011.31820228,1056.59101141,0.00376395,null],[1798218000,1004.88405781,1010.67594701,1053.37973503,0.00376395,null],[1798221600,1004.88405781,1011.08605154,1055.43025769,0.00376395,null],[1798225200,1004.88405781,1010.90255003,1054.51275015,0.00376395,null],[1798228800,1004.88405781,1010.65204914,1053.26024568,0.00376395,null],[1798232400,1004.88405781,1012.478956,1062.39478002,0.00376395,null],[1798236000,1004.88405781,1012.99532071,1064.97660356,0.00376395,null],[1798239600,1004.88405781,1012.79645629,1063.98228144,0.00376395,null],[1798243200,1004.88405781,1012.83016935,1064.15084677,0.00376395,null],[1798246800,1004.88405781,1013.24070063,1066.20350317,0.00376395,null],[1798250400,1004.88405781,1011.23797372,1056.18986858,0.00376395,null],[1798254000,1004.88405781,1009.02528693,1045.12643467,0.00376395,null],[1798257600,1004.88405781,1009.33083828,1046.65419141,0.00376395,null],[1798261200,1004.88405781,1008.96852949,1044.84264746,0.00376395,null],[1798264800,1004.88405781,1008.79612342,1043.98061712,0.00376395,null]],"rules":{"capital":1000.0,"fast":10,"slow":30,"ranges":14,"multiple":2,"fee":0.0,"slip":0.0,"risk":0.005,"cap":0.2,"dd_limit":0.05,"cooldown":3}},"double":{"start":1798052400,"end":1798264800,"bars":60,"step":3600,"equity":998.89742302,"ret":-0.00110258,"maxdd":0.0040094,"fees":3.57326381,"slip":0.22333168,"halted":false,"count":1,"wins":0,"losses":1,"avgwin":null,"avgloss":-1.10257698,"expectancy":-1.10257698,"hold":0.00907916,"partial":0.00181583,"active":13,"events":[{"t":1798092000,"side":"BUY","reason":"Cross up","price":47735.1875,"fee":1.76686641,"pnl":null,"cash":887.80398288,"opened":1798092000,"qty":0.00231337,"entry":47735.1875,"paid":112.19601712,"initial":47138.20178571,"stop":47138.20178571,"risk_usd":4.99998822,"entry_fee":1.76686641},{"t":1798135200,"side":"SELL","reason":"Stop","price":48803.19081429,"fee":1.8063974,"pnl":-1.10257698,"cash":998.89742302,"opened":1798092000,"qty":0.00231337,"entry":47735.1875,"paid":112.19601712,"initial":47138.20178571,"stop":48852.04285714,"risk_usd":4.99998822,"entry_fee":1.76686641}],"curve":[[1798052400,1000.0,993.99601647,969.98008234,0.0,null],[1798056000,1000.0,994.44232094,972.21160472,0.0,null],[1798059600,1000.0,993.50805141,967.54025704,0.0,null],[1798063200,1000.0,993.91310778,969.5655389,0.0,null],[1798066800,1000.0,993.88505907,969.42529535,0.0,null],[1798070400,1000.0,993.74894033,968.74470165,0.0,null],[1798074000,1000.0,994.10986123,970.54930616,0.0,null],[1798077600,1000.0,994.33920069,971.69600343,0.0,null],[1798081200,1000.0,994.32888866,971.6444433,0.0,null],[1798084800,1000.0,994.44520831,972.22604156,0.0,null],[1798088400,1000.0,996.70189204,983.50946018,0.0,null],[1798092000,995.99059685,996.2329011,981.16450552,0.0040094,47138.20178571],[1798095600,996.40925493,996.99227868,984.96139341,0.00359075,47163.45714286],[1798099200,997.02644017,998.1117522,990.55876102,0.00297356,47392.51428571],[1798102800,997.40916778,998.80595778,994.0297889,0.00259083,47552.64285714],[1798106400,997.36573286,998.7271739,993.63586951,0.00263427,47552.64285714],[1798110000,997.57654005,999.10954382,995.5477191,0.00242346,47620.57142857],[1798113600,997.97905216,999.83963525,999.19817623,0.00202095,47799.34285714],[1798117200,998.18735786,1000.21746787,1001.08733935,0.00181264,47881.51428571],[1798120800,999.23297972,1002.11405565,1010.57027827,0.00076702,48236.9],[1798124400,1000.00184608,1003.50865402,1017.54327012,0.0,48494.02857143],[1798128000,1000.95604993,1005.23942443,1026.19712216,0.0,48852.04285714],[1798131600,1000.54648817,1004.49654609,1022.48273047,0.00040917,48852.04285714],[1798135200,998.89742302,1000.70667037,1003.53335187,0.00205666,null],[1798138800,998.89742302,999.43746624,997.1873312,0.00205666,null],[1798142400,998.89742302,1000.33997474,1001.69987368,0.00205666,null],[1798146000,998.89742302,1000.34162466,1001.70812331,0.00205666,null],[1798149600,998.89742302,1002.1652033,1010.82601651,0.00205666,null],[1798153200,998.89742302,1002.87054587,1014.35272933,0.00205666,null],[1798156800,998.89742302,1003.38449723,1016.92248616,0.00205666,null],[1798160400,998.89742302,1004.2832934,1021.416467,0.00205666,null],[1798164000,998.89742302,1003.51690364,1017.58451822,0.00205666,null],[1798167600,998.89742302,1003.51731612,1017.58658062,0.00205666,null],[1798171200,998.89742302,1003.43481992,1017.17409959,0.00205666,null],[1798174800,998.89742302,1004.84550505,1024.22752524,0.00205666,null],[1798178400,998.89742302,1005.03648376,1025.18241882,0.00205666,null],[1798182000,998.89742302,1005.50093741,1027.50468703,0.00205666,null],[1798185600,998.89742302,1006.45871836,1032.29359181,0.00205666,null],[1798189200,998.89742302,1007.66151305,1038.30756526,0.00205666,null],[1798192800,998.89742302,1007.83887989,1039.19439947,0.00205666,null],[1798196400,998.89742302,1007.5278692,1037.63934598,0.00205666,null],[1798200000,998.89742302,1007.24201984,1036.21009921,0.00205666,null],[1798203600,998.89742302,1005.17796476,1025.88982379,0.00205666,null],[1798207200,998.89742302,1003.95825835,1019.79129174,0.00205666,null],[1798210800,998.89742302,1003.89762364,1019.48811818,0.00205666,null],[1798214400,998.89742302,1004.25359477,1021.26797383,0.00205666,null],[1798218000,998.89742302,1003.63281081,1018.16405407,0.00205666,null],[1798221600,998.89742302,1004.02920509,1020.14602543,0.00205666,null],[1798225200,998.89742302,1003.85183824,1019.25919121,0.00205666,null],[1798228800,998.89742302,1003.60971188,1018.04855938,0.00205666,null],[1798232400,998.89742302,1005.37554317,1026.87771587,0.00205666,null],[1798236000,998.89742302,1005.87464522,1029.37322611,0.00205666,null],[1798239600,998.89742302,1005.68242906,1028.4121453,0.00205666,null],[1798243200,998.89742302,1005.71501506,1028.57507531,0.00205666,null],[1798246800,998.89742302,1006.11182181,1030.55910907,0.00205666,null],[1798250400,998.89742302,1004.17604833,1020.88024166,0.00205666,null],[1798254000,998.89742302,1002.03733418,1010.18667091,0.00205666,null],[1798257600,998.89742302,1002.3326706,1011.66335301,0.00205666,null],[1798261200,998.89742302,1001.98247421,1009.91237103,0.00205666,null],[1798264800,998.89742302,1001.81583187,1009.07915934,0.00205666,null]],"rules":{"capital":1000.0,"fast":10,"slow":30,"ranges":14,"multiple":2,"fee":0.016,"slip":0.001,"risk":0.005,"cap":0.2,"dd_limit":0.05,"cooldown":3}}}}]}</script>
+<script>
+"use strict";
+const D=JSON.parse(document.getElementById('results').textContent), $=id=>document.getElementById(id);
+const all=s=>[...document.querySelectorAll(s)], txt=(id,t)=>{$(id).textContent=t}, html=(id,t)=>{$(id).innerHTML=t};
+const num=(n,d=2)=>n.toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d});
+const sign=n=>n<0?"−":n>0?"+":"", usd=(n,s=false)=>n==null?"—":(s?sign(n):n<0?"−":"")+"$"+num(Math.abs(n));
+const pct=(n,s=false,d=2)=>n==null?"—":(s?sign(n):n<0?"−":"")+num(Math.abs(n)*100,d)+"%";
+const tone=v=>v>0?"gain":v<0?"loss":"";
+const key=(name,color)=>'<span class="key" style="--c:'+color+'">'+name+'</span>';
+const lines=rows=>rows.map(([name,value,cl])=>'<div><dt>'+name+'</dt><dd class="'+(cl||'')+'">'+value+'</dd></div>').join('');
+const stamp=(t,hour=false,year=true)=>new Date(t*1000).toLocaleString('en-GB',{timeZone:'UTC',day:'numeric',month:'short',...(year?{year:'numeric'}:{}),...(hour?{hour:'2-digit',minute:'2-digit',hourCycle:'h23'}:{})});
+const green="#00796b",red="#c95a3b",amber="#b77516",blue="#506499",ink="#143f3e";
+let page="start",win=0,cost="base",idx=0;
+const view=()=>D.windows[win], current=()=>view().scenarios[cost], closes=r=>r.events.filter(e=>e.side==="SELL");
+const first=D.windows[0],ref=first.scenarios.base;
+const featured=closes(ref).find(e=>e.price>e.entry&&e.pnl<0)||closes(ref)[0];
+const displayPeriod=r=>stamp(r.start,r.step===3600)+" – "+stamp(r.end,r.step===3600);
+function goto(where){
+  page=where;
+  all(".page").forEach(el=>el.hidden=el.id!==where);
+  all("nav button").forEach(el=>{el.classList.toggle("active",el.dataset.go===where);if(el.dataset.go===where)el.setAttribute("aria-current","page");else el.removeAttribute("aria-current")});
+  if(page==="test") renderTest();
+  if(page==="start") showStart();
+  if(page==="risk") calc();
+  window.scrollTo(0,0);
+}
+all("[data-go]").forEach(e=>e.onclick=()=>goto(e.dataset.go));
+$("read").onclick=()=>{$("basics").open=true;$("course").scrollIntoView()};
+all('a[href^="http"]').forEach(a=>{a.target="_blank";a.rel="noopener noreferrer"});
+function frame(id,values,count,candles=false,room=false){
+  const el=$(id), W=Math.max(218,el.clientWidth||580), H=el.clientHeight||240;
+  const left=8,right=W-(W<360?48:59),top=room?38:16,bottom=H-28;
+  let lo=Infinity,hi=-Infinity;
+  values.forEach(v=>{if(v!=null&&Number.isFinite(v)){lo=Math.min(v,lo);hi=Math.max(v,hi)}});
+  const pad=Math.max((hi-lo)*0.07,0.01);lo-=pad;hi+=pad;
+  const x=i=>left+(i+(candles ? 0.5 : 0))*(right-left)/Math.max(1,count-(candles?0:1));
+  const y=v=>bottom-((v-lo)/(hi-lo))*(bottom-top);
+  const label=(x,y,txt,anchor="start",c="#5b7472",size=11)=>'<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'" style="font:'+size+'px ui-monospace,Consolas,monospace" fill="'+c+'">'+txt+'</text>';
+  const line=(a,b,c,d,color,width=1,style="")=>'<line x1="'+a+'" y1="'+b+'" x2="'+c+'" y2="'+d+'" stroke="'+color+'" stroke-width="'+width+'" '+style+'/>';
+  let body="";
+  for(let j=0;j<5;j++){
+    let val=lo+(hi-lo)*j/4;
+    let labelText=val>=10000?(val/1000).toFixed(1)+"k":num(val,hi-lo<10?2:0);
+    body+=line(left,y(val),right,y(val),"#e3eae5")+label(right+5,y(val)+4,labelText,"start","#58706e",W<360?10:11);
+  }
+  function path(data,color,width=2,dash=false){
+    let d="",live=false;
+    data.forEach((v,i)=>{if(v==null){live=false;return}d+=(live?"L":"M")+x(i).toFixed(2)+" "+y(v).toFixed(2);live=true});
+    return '<path d="'+d+'" fill="none" stroke="'+color+'" stroke-width="'+width+'" stroke-linejoin="round" stroke-linecap="round" '+(dash?'stroke-dasharray="5 4"':'')+'/>';
+  }
+  function show(svg,dates,callback){
+    let labels="";
+    const n=W<355?2:W<490?3:4;
+    for(let j=0;j<n;j++){
+      const i=Math.round(j*(count-1)/(n-1));
+      const date=new Date(dates[i]*1000), m=date.toLocaleString('en-GB',{timeZone:'UTC',month:'short'});
+      const delta=dates[count-1]-dates[0];
+      const d=delta>86400*120?m+" "+String(date.getUTCFullYear()).slice(2):delta<86400*3?date.getUTCDate()+" "+m+" "+String(date.getUTCHours()).padStart(2,"0")+"h":date.getUTCDate()+" "+m;
+      labels+=label(j===0?left:j===n-1?right:x(i),H-6,d,j===0?"start":j===n-1?"end":"middle");
+    }
+    el.setAttribute("viewBox","0 0 "+W+" "+H);
+    el.innerHTML=body+svg+labels+'<g class="hair" opacity="0">'+line(0,top,0,bottom,"#627671",1,'stroke-dasharray="3 3"')+'</g>';
+    el.onpointermove=el.onpointerdown=null;
+    if(callback){
+      const hair=el.querySelector(".hair");
+      el.onpointermove=el.onpointerdown=ev=>{
+        const r=el.getBoundingClientRect();
+        const p=((ev.clientX-r.left)*W/r.width-left)/(right-left);
+        const i=Math.min(count-1,Math.max(0,Math.round(p*(count-(candles?0:1))-(candles ? 0.5 : 0))));
+        hair.setAttribute("transform","translate("+x(i)+" 0)");hair.setAttribute("opacity","1");callback(i);
+      };
+      el.onpointerleave=()=>hair.setAttribute("opacity","0");
+    }
+  }
+  return {x,y,line,label,path,show,left,right,top,bottom,W,H};
+}
+function drawTrade(id,e,ds,r,intro=false){
+  const series=D.series[ds];
+  const start=series.findIndex(b=>b[0]===e.opened),end=series.findIndex(b=>b[0]===e.t);
+  const a=Math.max(0,start-(intro?2:8)),b=Math.min(series.length,end+(intro?3:5));
+  const rows=series.slice(a,b),vals=rows.flatMap(p=>intro?[p[2],p[3]]:[p[2],p[3],p[5],p[6]]);
+  const stops=rows.map(p=>p[0]===e.opened?e.initial:p[0]>e.opened&&p[0]<=e.t?r.curve[Math.round((p[0]-r.start)/r.step)-1]?.[5]??null:null);
+  const f=frame(id,vals.concat([e.entry,e.price],intro?[]:stops),rows.length,true,true);
+  const {x,y,line,label,path,show,left,right,top,bottom}=f;
+  const width=(right-left)/rows.length,wb=Math.max(1.2,Math.min(18,width*.62));
+  const xi=x(start-a),xo=x(end-a);
+  let out='<rect x="'+(xi-width/2)+'" y="'+top+'" width="'+(xo-xi+width)+'" height="'+(bottom-top)+'" fill="#228b78" opacity=".055"/>';
+  rows.forEach((p,i)=>{
+    const c=p[4]>=p[1]?green:red;
+    out+=line(x(i),y(p[2]),x(i),y(p[3]),c,Math.min(wb,1.35));
+    out+='<rect x="'+(x(i)-wb/2)+'" y="'+Math.min(y(p[1]),y(p[4]))+'" rx="1" width="'+wb+'" height="'+Math.max(1.5,Math.abs(y(p[1])-y(p[4])))+'" fill="'+c+'"/>';
+  });
+  if(!intro)out+=path(rows.map(p=>p[5]),blue,1.7)+path(rows.map(p=>p[6]),amber,1.8)+path(stops,"#a13652",1.6,true);
+  function marker(px,py,text,c,shift){
+    const at=Math.max(left+22,Math.min(right-22,px+shift));
+    return line(px,py,at,25,c,1.2,'stroke-dasharray="3 3"')+'<circle cx="'+px+'" cy="'+py+'" r="4.6" stroke="#fff" stroke-width="1.6" fill="'+c+'"/><rect x="'+(at-22)+'" y="3" width="44" height="22" rx="6" fill="'+c+'"/>'+label(at,18,text,"middle","#fff",11);
+  }
+  out+=marker(xi,y(e.entry),"BUY",ink,xo-xi<52?-29:0)+marker(xo,y(e.price),"SELL","#99422e",xo-xi<52?29:0);
+  const read=i=>{
+    const p=rows[i];
+    txt("inspect",stamp(p[0],r.step===3600)+" UTC  ·  O "+num(p[1])+"  H "+num(p[2])+"  L "+num(p[3])+"  C "+num(p[4])+" USD");
+  };
+  show(out,rows.map(p=>p[0]),intro?null:read);if(!intro)read(start-a);
+}
+function showStart(){
+  const e=featured;
+  if(!e){$("lessonExample").hidden=true;txt("headline","What happens when the bot waits?");txt("lead","This run closed no trades. Check the time range, moving averages and risk limits in the lessons below.");return}
+  const up=e.price>e.entry&&e.pnl<0;
+  if(!up){
+    txt("headline","Where did the money go?");
+    txt("lead","Follow a simulated purchase and sale of bitcoin. Check how much cash was committed and what remained after the two fees.");
+  }
+  const h=ref.step===3600;
+  txt("firstDates","  ·  "+stamp(e.opened,h,false)+" – "+stamp(e.t,h));
+  txt("firstLabel",h?"Hourly · UTC":"Daily · UTC");
+  drawTrade("introChart",e,first.dataset,ref,true);
+  txt("firstCaption","Each candle shows one "+(h?"hour":"day")+". The dots mark the simulated fills. The shaded period shows when the bot held BTC.");
+  const fee=e.entry_fee+e.fee,gross=(e.price-e.entry)*e.qty,on=$("include").checked;
+  const net=on?e.pnl:gross;
+  html("receipt",'<dl class="receipt">'+lines([
+    ["Quantity",e.qty.toFixed(8)+" BTC"],["Buy price per BTC",usd(e.entry)],["Sale price per BTC",usd(e.price)],
+    ["Price move",pct(e.price/e.entry-1,true),tone(e.price-e.entry)],["Gain or loss before fees",usd(gross,true),tone(gross)],["Two trading fees",on?usd(-fee):"$0.00"]])+'</dl><div class="endline"><strong>'+(on?"Net result":"Before fees")+'</strong><span class="amount '+tone(net)+'">'+usd(net,true)+'</span></div>');
+  html("takeaway",on?'<strong>'+(up?"The fees were larger than the gain.":"Follow the cash.")+'</strong> The bot committed '+usd(e.paid)+' including the purchase fee and received '+usd(e.paid+e.pnl)+' after the sale fee. Try clearing “Include fees” to isolate their effect.':'<strong>Same quantity and execution prices.</strong> We removed '+usd(fee)+' in fees from this receipt. The Backtest chapter can rerun the entire strategy with both costs removed.');
+}
+$("include").onchange=showStart;
+function explain(){
+  const r=ref.rules;
+  html("rulesText",[
+    "Wait until a candle closes. Average the last "+r.fast+" closes and the last "+r.slow+" closes. If the shorter average moves from at or below the longer one to above it, flag a possible purchase.",
+    "Measure recent movement. True range is the larger of the current high and previous close, minus the smaller of the current low and previous close. This bot uses a simple mean over "+r.ranges+" true ranges.",
+    "At the next candle’s open, model a purchase with slippage. Place a simulated stop "+r.multiple+" times the mean range below the fill. Plan a loss of up to "+pct(r.risk)+" of cash including costs, and commit at most "+pct(r.cap,false,0)+" of cash at entry. Invalid sizes or stops are skipped.",
+    "If the stop survives the candle, move it up to the latest close minus "+r.multiple+" times the updated range if that is higher. The new level applies from the next candle. Sell on a stop or at the next open after a downward cross.",
+    "After selling, skip the next "+r.cooldown+" full candles. If estimated account value falls at least "+pct(r.dd_limit,false,0)+" from a recorded peak, lock new entries. Close remaining exposure at the next open in the backtest. The loss can exceed the trigger."
+  ].map(s=>"<li>"+s+"</li>").join(""));
+}
+function equity(r){
+  const rows=r.curve,full=$("allhold").checked;
+  const z=frame("equityChart",rows.flatMap(a=>full?[a[1],a[2],a[3],1000]:[a[1],a[2],1000]),rows.length);
+  const {path,line,left,right,y,show}=z;
+  const lab=pct(r.rules.cap,false,0)+" BTC at entry";
+  html("equityKeys",key("Bot",green)+key(lab,amber)+key("Cash","#7d8b8a")+(full?key("100% BTC",blue):""));
+  const pathOf=(j,c,w)=>path(rows.map(a=>a[j]),c,w);
+  let svg=line(left,y(1000),right,y(1000),"#7d8b8a",1.2,'stroke-dasharray="5 4"');
+  if(full)svg+=pathOf(3,blue,1.5);
+  svg+=pathOf(2,amber,1.7)+pathOf(1,green,2.4);
+  const read=i=>{const v=rows[i];txt("chartReadout",stamp(v[0],r.step===3600)+" UTC  ·  Bot "+usd(v[1])+"  ·  Partial hold "+usd(v[2])+(full?"  ·  Full hold "+usd(v[3]):""))};
+  show(svg,rows.map(a=>a[0]),read);read(rows.length-1);
+  txt("compare","Tap or move across the chart for values. Holding with "+pct(r.rules.cap,false,0)+" invested at the start returned "+pct(r.partial,true)+". Investing the full amount returned "+pct(r.hold,true)+". Cash earned 0%. The bot’s exposure changed over time.");
+}
+const table=(head,rows)=>'<table class="data"><thead><tr>'+head.map(x=>"<th>"+x+"</th>").join("")+'</tr></thead><tbody>'+rows.map(([values,sel])=>'<tr class="'+(sel?"picked":"")+'">'+values.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+const costNames={free:"No costs",base:"Base costs",double:"Double costs"};
+function renderTest(){
+  const w=view(),r=current(),s=r.rules;
+  all("[data-cost]").forEach(a=>{a.classList.toggle("selected",a.dataset.cost===cost);a.setAttribute("aria-pressed",String(a.dataset.cost===cost))});
+  txt("assumptions",displayPeriod(r)+" UTC  ·  "+r.bars+" test candles  ·  "+pct(s.fee)+" fee + "+pct(s.slip)+" adverse price adjustment per side");
+  html("stats",[
+    ["End balance",usd(r.equity),usd(r.equity-1000,true)+" net change",0],
+    ["Net return",pct(r.ret,true),"After trading costs",r.ret],
+    ["Worst drawdown",pct(r.maxdd),"Peak to trough at closes",0],
+    ["Trades closed",r.count,r.wins+" wins · "+r.losses+" losses"+(r.count>r.wins+r.losses?" · "+(r.count-r.wins-r.losses)+" flat":""),0]
+  ].map(([k,n,t,c])=>'<div class="stat"><span class="tiny">'+k+'</span><b class="'+tone(c)+'">'+n+'</b><small>'+t+'</small></div>').join(""));
+  equity(r);
+  html("costTable",table(["Assumption","Fees paid","Trades","Return"],Object.keys(costNames).map(k=>{
+    let a=w.scenarios[k];return [[costNames[k],usd(a.fees),a.count,'<strong class="'+tone(a.ret)+'">'+pct(a.ret,true)+'</strong>'],k===cost]
+  })));
+  html("perTrade",lines([["Average gain on wins",usd(r.avgwin,true)],["Average loss on losses",usd(r.avgloss,true)],["Average net result",usd(r.expectancy,true),tone(r.expectancy)],["Win rate",r.count?pct(r.wins/r.count,false,1):"—"]]));
+  txt("tradeNote",r.halted?"The drawdown halt stopped new entries.":"The bot held BTC during part or all of "+r.active+" candles. Worst drawdown uses closing values only.");
+  const breakEven=(1+s.slip)*(1+s.fee)/((1-s.slip)*(1-s.fee))-1;
+  html("conclusion","<strong>"+(r.ret<0?"The bot lost money.":r.ret>0?"This sample ended ahead of cash.":"The balance finished unchanged.")+"</strong> "+(s.fee+s.slip>0?"With these costs, the underlying reference price needs to rise about "+pct(breakEven)+" just to break even on a round trip. ":"Zero costs provide a comparison that is unlikely in practice. ")+"A small sample cannot establish a repeatable profit.");
+  html("method",'<p>The account starts flat with $1,000. A total of '+(Math.max(s.slow,s.ranges)+1)+' earlier candles are needed to calculate the first signal. The separate 2025 and 2026 tests, when available, each start with fresh cash and use earlier bars for indicators. They do not carry an open position from one period to the next.</p><p>Signals use completed bars. An eligible trade fills at the following open, adjusted for costs. If the opening price is below a stop, the exit uses that worse opening price with slippage. Otherwise a low that touches the stop triggers a sale at the stop less slippage. Stops can trigger on the entry candle. Any position still open on the last candle is closed at its close with the same costs.</p><p>Equity includes an estimate of exit costs on open positions. Drawdown is measured at candle closes, so larger intrabar losses may not appear. The bot paid '+usd(r.fees)+' in fees. Estimated slippage in the fill prices totalled '+usd(r.slip)+'. Both figures are already reflected in the result.</p><p>Holding benchmarks buy at the first eligible open and sell at the end with the same fee and slippage rates. The partial benchmark invests '+pct(s.cap,false,0)+' once, leaves the remainder in cash and never rebalances. The bot can commit less than that cap or own no BTC. Differences in market exposure explain some of the performance gap. There is no interest on cash.</p><p>These tests assume complete fills, no exchange minimums, sufficient liquidity, a fixed fee, and one price adjustment for trading friction. Actual spreads, outages, taxes, transfers and KES conversion can change the result. Backtest prices cannot recreate every tick. The paper watcher instead uses observed bid and ask quotes.</p>');
+  const list=closes(r);
+  $("trades").hidden=!list.length;
+  if(!list.length)return;
+  idx=Math.max(0,Math.min(idx,list.length-1));
+  html("choice",list.map((e,i)=>'<option value="'+i+'">#'+(i+1)+' · '+stamp(e.opened,r.step===3600)+'</option>').join(""));
+  renderTrade();
+}
+function renderTrade(){
+  const w=view(),r=current(),list=closes(r),e=list[idx],s=r.rules;
+  $("choice").value=String(idx);$("prev").disabled=idx===0;$("next").disabled=idx===list.length-1;
+  html("priceKeys",key(s.fast+"-bar mean",blue)+key(s.slow+"-bar mean",amber)+key("Stop","#a13652"));
+  drawTrade("priceChart",e,w.dataset,r);
+  const series=D.series[w.dataset], prior=series[series.findIndex(p=>p[0]===e.opened)-1];
+  txt("whyTrade","The previous candle closed with a short average of "+usd(prior[5])+" crossing above the longer average of "+usd(prior[6])+". The "+s.ranges+"-bar mean true range was "+usd(prior[7])+". Tap the chart to read a candle.");
+  html("netTrade",'Trade '+(idx+1)+' &nbsp; <span class="'+tone(e.pnl)+'">'+usd(e.pnl,true)+'</span>');
+  html("detail",lines([["Buy fill",usd(e.entry)],["BTC bought",e.qty.toFixed(8)],["Cash committed",usd(e.paid)],["Planned loss",usd(e.risk_usd)],["Initial stop",usd(e.initial)],["Last stop",usd(e.stop)],["Sale fill",usd(e.price)],["Fees on both fills",usd(e.fee+e.entry_fee)],["Balance after sale",usd(e.cash)]]));
+  const reasons={"Stop":"The low reached the active stop.","Cross down":"The short average crossed below the long average.","Gap below stop":"The opening price was already below the stop.","End of test":"The test ended with an open position, which was sold at the final close.","Drawdown halt":"The previous close hit the account drawdown limit."};
+  txt("exitReason",stamp(e.t,r.step===3600)+" UTC candle. "+reasons[e.reason]);
+  html("ledger",table(["Trade","Bought","Sold","Exit","Fees","Net"],list.map((a,i)=>[
+    ['<button data-index="'+i+'">#'+(i+1)+'</button>',stamp(a.opened,r.step===3600),stamp(a.t,r.step===3600),a.reason,usd(a.fee+a.entry_fee),'<strong class="'+tone(a.pnl)+'">'+usd(a.pnl,true)+'</strong>'],i===idx
+  ])));
+  all("[data-index]").forEach(b=>b.onclick=()=>{idx=Number(b.dataset.index);renderTrade();$("tradeBlock").scrollIntoView()});
+}
+$("period").onchange=()=>{win=Number($("period").value);idx=0;renderTest()};
+html("period",D.windows.map((w,i)=>'<option value="'+i+'">'+w.label+'</option>').join(""));
+all("[data-cost]").forEach(e=>e.onclick=()=>{cost=e.dataset.cost;renderTest()});
+$("choice").onchange=()=>{idx=Number($("choice").value);renderTrade()};
+$("prev").onclick=()=>{if(idx>0){idx--;renderTrade()}};
+$("next").onclick=()=>{if(idx<current().count-1){idx++;renderTrade()}};
+$("allhold").onchange=()=>equity(current());
+$("saveLedger").onclick=()=>{
+  const r=current(),iso=t=>new Date(t*1000).toISOString();
+  const records=[["buy_bar_utc","sell_bar_utc","quantity_btc","buy_fill_usd","sell_fill_usd","total_fees_usd","net_usd","reason","cash_after_usd","fee_rate","slippage_rate"],
+     ...closes(r).map(e=>[iso(e.opened),iso(e.t),e.qty,e.entry,e.price,(e.fee+e.entry_fee).toFixed(8),e.pnl,e.reason,e.cash,r.rules.fee,r.rules.slip])];
+  const url=URL.createObjectURL(new Blob([records.map(a=>a.join(",")).join("\r\n")],{type:"text/csv;charset=utf-8"}));
+  const a=document.createElement("a");a.href=url;a.download="BTCUSD_"+r.step+"s_"+iso(r.start).slice(0,10)+"_"+cost+".csv";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);
+};
+const inputs=["balance","riskPct","distance","feePct","slipPct","gap"];
+function calc(){
+  const [bal,pc,dist,fee,slip,gap]=inputs.map(id=>$(id).valueAsNumber);
+  txt("gapVal",gap+"%");
+  const invalid=inputs.map(id=>$(id)).find(e=>!Number.isFinite(e.valueAsNumber)||e.valueAsNumber<Number(e.min)||e.valueAsNumber>Number(e.max));
+  if(invalid||dist+gap>=100){
+    txt("commit","Check inputs");html("estimate","");txt("riskLesson",invalid?"Use a value from "+invalid.min+" to "+invalid.max+" for "+invalid.parentElement.firstChild.textContent+".":"Stop distance plus the extra drop must be below 100%.");return
+  }
+  const k=n=>"KES "+num(n),f=fee/100,d=dist/100,s=slip/100,budget=bal*pc/100;
+  const unit=delta=>(1+f)-(1-delta)*(1-s)*(1-f);
+  const maxBTC=.2*bal/(1+f),btc=Math.min(maxBTC,budget/unit(d));
+  const cash=btc*(1+f),stopLoss=btc*unit(d),gapLoss=btc*unit(d+gap/100);
+  txt("commit",k(cash));
+  html("estimate",'<dl class="receipt">'+lines([["Loss budget",k(budget)],["BTC value at purchase",k(btc)],["Entry fee",k(cash-btc)],["Loss at planned stop",k(stopLoss)],["Loss with extra drop",k(gapLoss),"loss"],["Balance after exit",k(bal-gapLoss)]])+'</dl><p class="fine pad">'+(maxBTC<=budget/unit(d)?"The 20% cash cap limits this purchase.":"The loss budget limits this purchase.")+'</p>');
+  html("riskLesson","<strong>"+(gap>0?"The gap adds "+k(gapLoss-stopLoss)+" to the loss.":"The planned loss and purchase are different amounts.")+"</strong> Without costs or the cap, a "+num(dist,2)+"% stop would allow a "+k(budget/d)+" position. Under these assumptions the purchase uses "+pct(cash/bal)+" of the account including the entry fee.");
+}
+inputs.forEach(id=>$(id).oninput=calc);
+$("resetRisk").onclick=()=>{inputs.forEach(id=>$(id).value=$(id).defaultValue);calc()};
+let resizeTimer;
+window.addEventListener("resize",()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>{if(page==="start")showStart();else if(page==="test"){equity(current());if(current().count)renderTrade()}},100)});
+explain();
+goto("start");
+</script>
+</body></html>

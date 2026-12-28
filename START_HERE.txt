@@ -1,0 +1,58 @@
+CRYPTO PRACTICE BOT     /     BTC–USD     /     1.0
+==================================================
+
+Everything in this folder uses pretend money. No API key, wallet, bank
+details or account are needed. There is no command for real orders.
+
+Start with the lesson
+---------------------
+1. Extract the entire ZIP. Open the CryptoPracticeBot folder.
+2. Open runs, then lessons, then CryptoTradingLab.html in a web browser.
+3. Look at the trade receipt. Untick Include fees and compare the result.
+4. In Backtest, select Hourly and compare No costs with Base costs.
+5. In Risk lab, slide the extra drop to 10%. Compare the planned loss
+   with the loss if the price keeps falling.
+6. Expand the lessons under Start here. The fourth tab explains Python.
+
+Run the code on your Windows laptop
+-----------------------------------
+Use Python 3.10 or later. No additional packages are required.
+Open the extracted folder containing bot.py, click the File Explorer
+address bar, type powershell and press Enter. Run these one at a time.
+
+    python --version
+    python -m unittest -v
+    python bot.py
+
+If Windows does not recognise python, try py -3 in place of python.
+The demo uses bundled historical prices without internet. Expect 22
+passing tests and a simulated daily ending value of USD 984.04.
+That loss is the result of the lesson, not an installation problem.
+The demo replaces the reports in runs\lessons. Keep your notes separately.
+
+Optional public-price practice
+------------------------------
+First use an internet connection to test the public feed.
+
+    python bot.py watch --once --session check
+
+Then start an independent hourly session.
+
+    python bot.py watch --session lesson
+
+There is no immediate purchase. The bot waits for a new qualifying signal.
+Keep the computer awake and connected. Press Ctrl+C to stop. The same
+command resumes the local journal. To export after stopping, run
+
+    python bot.py export --session lesson
+
+Open runs\paper_lesson_60.csv in Excel. Do not share any private financial
+records. The exported records describe simulations only.
+
+The watcher samples public quotes roughly once a minute. It cannot monitor
+a position when stopped. After more than three minutes between valid
+observations, it simulates an exit at the next valid bid if holding, or
+skips old entries if flat. Never interpret a simulated stop as a guarantee.
+
+See README.md for the settings, assumptions, experiments and troubleshooting.
+Open that file with any text editor. All default files stay on your device.
