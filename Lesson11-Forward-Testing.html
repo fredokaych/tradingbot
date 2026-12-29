@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Lesson 11 · Testing a forecast before the answer arrives</title>
+<style>*{box-sizing:border-box}
+:root{--ink:#172f35;--pine:#103c3b;--jade:#006859;--line:#d6e0da;--soft:#516a69;--gold:#a54920;--mint:#b6edcb;--mono:Consolas,ui-monospace,monospace}
+body{margin:0;color:var(--ink);background:#f4f6f1;font:16px/1.53 system-ui,-apple-system,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+.wrap{max-width:1070px;margin:auto;padding:0 24px}header{background:var(--pine);color:white}.row,.brand,.legend,.topline{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.row{justify-content:space-between}.bar{min-height:64px}.brand{font-size:20px;font-weight:700;letter-spacing:-.7px}.logo{display:grid;place-items:center;background:var(--mint);color:var(--pine);border-radius:8px;width:33px;height:33px;font:700 14px var(--mono)}
+.cap,.kicker,.mini{font:650 12px/1.4 var(--mono);letter-spacing:1.1px;text-transform:uppercase}.kicker{color:var(--mint)}.cap{color:var(--jade)}.mini{letter-spacing:.6px;color:var(--soft)}main.wrap{padding-top:27px;padding-bottom:35px}
+h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.15;letter-spacing:-.035em}h1{font:normal clamp(35px,5vw,51px)/1.07 Georgia,serif;letter-spacing:-.04em;margin:7px 0 12px}h2{font-size:clamp(23px,3vw,30px);margin:7px 0 10px}h3{font-size:19px;margin-bottom:8px}p+p{margin-top:10px}.lead{max-width:82ch;color:#375458;font-size:17px}
+.card,.lab,details{background:#fff;border-radius:17px;border:1px solid var(--line);padding:20px;min-width:0}.hero{background:var(--pine);color:#fff}.hero p{color:#d8ece6}.hero .big{color:var(--mint)}.top{margin-top:15px}.more{margin-top:30px}
+.grid,.grid2,.scene{display:grid;gap:13px;grid-template-columns:repeat(3,minmax(0,1fr))}.grid2{grid-template-columns:repeat(2,minmax(0,1fr))}.scene{grid-template-columns:minmax(0,1.88fr) minmax(0,1fr);align-items:start;gap:22px}
+.big{font-weight:680;letter-spacing:-.04em;font-size:clamp(24px,3vw,29px);line-height:1.23;margin:8px 0}.hint,.muted,footer{font-size:13px;color:var(--soft)}.small,.card p{font-size:14.5px}.note,.call{background:#e2f1e9;padding:14px 17px;border-left:4px solid #14866c;border-radius:12px;font-size:14.5px}.call{background:#fff1df;border-color:#c77d33;color:#5e371b}b{font-weight:660}.sp{border-top:1px solid var(--line);padding-top:16px;margin-top:16px}a{color:var(--jade);text-underline-offset:3px}
+.lab{position:relative;padding:20px}.tick{position:absolute;height:1px;width:1px;opacity:0}.switches{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;padding-bottom:15px;border-bottom:1px solid var(--line)}label{padding:10px 12px;border:1px solid var(--line);background:#f7f9f6;cursor:pointer;border-radius:10px;display:block;font-size:14px;font-weight:650}label:hover{border-color:var(--jade)}label span{display:block;font:12px/1.4 var(--mono);font-weight:450;margin-top:5px}
+.case{display:none;margin-top:16px}.case h3{margin:6px 0 4px;font-size:22px}.chart{display:block;width:100%;height:auto}.legend{font-size:12px;gap:13px}.legend i{display:inline-block;background:var(--jade);width:10px;height:10px;border-radius:2px;margin-right:5px}.legend .fall{background:#b35832}.legend .tested{background:#e4edfa;border:1px solid #5874ae}.stack{background:#f3f6f4;border-radius:13px;padding:15px 17px}.stack h3{font:600 12px var(--mono);letter-spacing:.75px;text-transform:uppercase;color:var(--soft);margin-top:1px}.level{display:flex;gap:8px;align-items:baseline;justify-content:space-between;line-height:1.2;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}.level b{font-size:18px;letter-spacing:-.5px}.up{color:var(--jade)}.down{color:var(--gold)}.check{font-size:13px;line-height:1.45;margin:12px 0 0}.check b{font-weight:690}.chip{font:600 12px var(--mono);letter-spacing:.3px;background:#e2f1e9;color:#075e50;border-radius:6px;padding:5px 8px;white-space:nowrap}.call strong{color:#733915}.question{padding:0;margin-top:10px}summary{cursor:pointer;padding:15px 18px;font-weight:630;color:var(--jade)}summary:focus-visible{outline:2px solid #c67335}.question>div{padding:0 18px 17px}li+li{margin-top:8px}ol{padding-left:22px;margin:8px 0}code,pre{font:14px/1.45 var(--mono)}pre{border-radius:9px;padding:10px 13px;background:#143a3d;color:#eef8ec;white-space:pre-wrap;overflow-wrap:anywhere;margin:11px 0}footer{margin-top:25px;border-top:1px solid var(--line);padding-top:16px}
+@media(max-width:850px){.scene{grid-template-columns:1fr;gap:14px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{grid-column:span 2}.switches{grid-template-columns:repeat(3,minmax(0,1fr))}.grid2{grid-template-columns:1fr}.wrap{padding:0 18px}.stack{padding:15px}.level{padding:7px 0}.scene>div{min-width:0}}
+@media(max-width:570px){main.wrap{padding-top:20px}.wrap{padding:0 13px}.brand{font-size:17px;gap:7px}.kicker,.cap,.mini{font-size:10.7px;letter-spacing:.5px}.bar{min-height:57px;gap:6px}.logo{width:28px;height:28px}.lead{font-size:15.5px}.card,.lab{padding:14px;border-radius:14px}.grid,.grid2{gap:9px}.card p,.note,.call{font-size:14px}.big{font-size:22px}.more{margin-top:24px}.switches{gap:5px}label{padding:7px;font-size:12px}label span{font-size:10.5px;margin-top:4px}.case h3{font-size:20px}.legend{gap:8px;font-size:11px}.hint,.muted,footer{font-size:12.5px}summary{padding:12px;font-size:15px}.question>div{padding:0 13px 15px}.note,.call{padding:13px}.legend i{width:8px;height:8px;margin-right:4px}}
+@media(max-width:370px){.switches{grid-template-columns:repeat(2,minmax(0,1fr))}.brand{font-size:16px}.bar .kicker{letter-spacing:0;font-size:10px}.grid{grid-template-columns:1fr}.hero{grid-column:auto}}
+@media print{body{background:white;font-size:12pt}.switches,.tick{display:none}.case{display:block!important;break-inside:avoid;border-top:1px solid var(--line);margin-top:20px;padding-top:12px}.card,.question{break-inside:avoid}.hero,header,.hero p,.hero .big,.kicker{background:white;color:var(--ink)}details>div{display:block!important}.scene{grid-template-columns:1.6fr 1fr}.wrap{padding-inline:0}}
+
+.results .hero .mini{color:#c4eddf}.results p{font-size:15px}.results .big{margin:6px 0}
+.map{margin-top:21px;display:grid;gap:5px}.maprow{display:grid;grid-template-columns:63px minmax(0,1fr) 34px;align-items:center;gap:10px;font:600 13px var(--mono)}
+.maprow>span:last-child{text-align:right}.maprow>div{display:grid;grid-template-columns:repeat(24,1fr);gap:4px}
+.maprow i{height:clamp(12px,2vw,20px);border-radius:4px}.headings>div{grid-template-columns:repeat(4,1fr)}.headings{color:var(--soft);font-size:12px;margin-bottom:3px}
+.m{background:#007564}.b{background:#bd562a}.s{background:#dce4df}
+.key,.math,.presets,.opts{display:flex;align-items:center;gap:11px;flex-wrap:wrap}
+.key{font-size:13px;color:#405c5a;margin-top:15px;column-gap:22px;row-gap:6px}
+.key i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px}
+.math{color:#345651;font-size:14px;gap:15px}.math b{font-size:23px;color:var(--pine)}.math span:first-child b{color:var(--jade)}.math span:nth-child(3) b{color:var(--gold)}
+table{width:100%;border-collapse:collapse;text-align:right;font-size:14px}
+td,th{border-bottom:1px solid var(--line);padding:10px 6px}th:first-child{text-align:left}.hit{background:#e2f1e9;font-weight:650;color:var(--jade)}
+.lab11{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:25px;align-items:stretch}
+.lab11 .plain{padding:0;background:none;border:none;cursor:default}.value{color:var(--jade);font:700 22px var(--mono)}
+#estimate{display:block;width:100%;margin:9px 0 4px;accent-color:var(--jade);cursor:pointer;height:25px}
+fieldset{padding:0;min-width:0;border:none;margin:16px 0}
+legend{font-size:13px;color:var(--soft);padding:0 0 7px}.opts{position:relative;gap:8px;flex-wrap:nowrap}
+.opts label{flex:1;font-size:13px;text-align:center;padding:9px 4px}
+.opts input:checked+label{background:var(--pine);border-color:var(--pine);color:white}
+.opts input:focus-visible+label,button:focus-visible,input[type=range]:focus-visible{outline:3px solid #d47d39;outline-offset:2px}
+.presets{gap:7px}.presets button{border-radius:8px;padding:8px 10px;font:600 13px system-ui;background:#e4f1ea;border:1px solid #d0e5da;cursor:pointer;color:#075d50}.presets button:hover{background:#c7ebd9}
+.box{border-radius:13px;padding:20px;background:#113d3b;color:white;display:flex;justify-content:center;flex-direction:column}.box .mini{color:#cbebe1}.box .big{font:700 37px var(--mono);color:#b9f1d0}.box p{margin-top:13px;color:#f5faf5}.box span{font:14px var(--mono)}
+.event{display:grid;grid-template-columns:75px 1fr;gap:10px;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px}
+.event:last-child{border:none;padding-bottom:0}.event b{font:650 14px/1.55 var(--mono);color:var(--jade)}
+code{overflow-wrap:anywhere}kbd{border:1px solid var(--line);border-radius:5px;padding:1px 4px;background:#f6f7f3}
+@media(max-width:850px){.results{grid-template-columns:repeat(3,minmax(0,1fr))}.results .card{padding:14px}.results .hero{grid-column:auto}.results .big{font-size:22px}.results .mini{font-size:11px}.maprow>div{gap:3px}}
+@media(max-width:700px){.lab11{grid-template-columns:1fr;gap:15px}.results{grid-template-columns:repeat(2,minmax(0,1fr))}.results .hero{grid-column:span 2;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px}.results .hero .mini{width:100%}.results .hero p{text-align:right}.results p{font-size:13px}.results .big{font-size:21px}.box{padding:17px}.box .big{font-size:30px}}
+@media(max-width:570px){.maprow{grid-template-columns:40px minmax(0,1fr) 21px;gap:4px;font-size:10px}.headings{font-size:9px}.maprow>div{gap:1.5px}.maprow i{border-radius:2px;height:14px}.math{gap:6px;font-size:12px}.math b{font-size:16px}.key{font-size:12px}.event{grid-template-columns:65px 1fr}.event b{font-size:12px}td,th{padding:7px 3px;font-size:12px}.presets button{padding:8px;font-size:12px}.value{font-size:19px}.results .mini{font-size:10px;letter-spacing:0}.results .card{padding:11px}}
+@media(max-width:370px){.maprow>div{gap:1px}.results .hero p{text-align:left}.results .big{font-size:18px}.maprow{grid-template-columns:36px minmax(0,1fr) 20px;font-size:9px;gap:3px}}
+@media print{.box,.maprow,.key,.hero{print-color-adjust:exact;-webkit-print-color-adjust:exact}.results .hero .mini{color:var(--ink)}.steps{break-inside:auto}.steps .sp{break-inside:avoid}.presets{display:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap row bar"><div class="brand"><span class="logo">11</span>Crypto Practice Bot</div><div class="kicker">BTC / USD · Paper only</div></div></header>
+<main class="wrap">
+<div class="cap">Lesson 11 &nbsp; / &nbsp; Forward testing &nbsp; / &nbsp; East Africa Time</div>
+<h1>Can the model beat a 50% forecast?</h1>
+<p class="lead">In your seven-day test, the model called four more directions correctly than the historical baseline. Yet a forecast of 50% every hour had the smallest probability error. Let’s see how both can be true.</p>
+<div class="grid results top">
+<article class="card"><div class="mini">Model · 7 days</div><div class="big">82 of 168</div><p>48.81% correct<br>Brier loss <strong>0.2508</strong></p></article>
+<article class="card"><div class="mini">Historical up-rate</div><div class="big">78 of 168</div><p>46.43% correct<br>Brier loss <strong>0.2511</strong></p></article>
+<article class="card hero"><div class="mini">Neutral forecast</div><div class="big">50% every hour</div><p>No direction chosen<br>Brier loss <strong>0.2500</strong></p></article>
+</div>
+<p class="note top"><b>Your checks agree.</b> At 13:03:15 EAT on 29 December 2026, your local V2 review showed the same eight unverified closes as the saved exercise. At 05:00 the hourly averages crossed upward. The four-hour trend still blocked V2. You can study the candle even though the laptop missed the quote.</p>
+
+<section class="more" id="hours">
+<div class="cap">01 &nbsp; / &nbsp; Read the 168 decisions</div>
+<h2>Where did the extra four come from?</h2>
+<div class="card">
+<p>The baseline used the fraction of earlier hours that closed higher. It stayed just below 50% in all seven training periods. That made its direction call “flat or lower” every time. The model called “higher” on 60 occasions.</p>
+<div class="map" role="img" aria-label="Seven rows of 24 hourly results. The model alone was right 32 times, the baseline alone 28 times. Both agreed on 108 hours. The daily differences are plus one, plus one, plus two, plus four, minus two, plus two and minus four.">
+<div class="maprow headings"><span>Start</span><div><span>19:00</span><span>01:00</span><span>07:00</span><span>13:00</span></div><span>Net</span></div>
+<div class="maprow"><span>21 Dec</span><div><i class="s" title="21 Dec 19:00 EAT · Both incorrect · model 48.08%"></i><i class="s" title="21 Dec 20:00 EAT · Both correct · model 47.88%"></i><i class="s" title="21 Dec 21:00 EAT · Both correct · model 48.33%"></i><i class="s" title="21 Dec 22:00 EAT · Both correct · model 47.65%"></i><i class="s" title="21 Dec 23:00 EAT · Both correct · model 47.61%"></i><i class="s" title="22 Dec 00:00 EAT · Both incorrect · model 48.15%"></i><i class="s" title="22 Dec 01:00 EAT · Both incorrect · model 47.38%"></i><i class="s" title="22 Dec 02:00 EAT · Both correct · model 47.50%"></i><i class="s" title="22 Dec 03:00 EAT · Both correct · model 47.58%"></i><i class="s" title="22 Dec 04:00 EAT · Both incorrect · model 47.71%"></i><i class="s" title="22 Dec 05:00 EAT · Both incorrect · model 47.67%"></i><i class="s" title="22 Dec 06:00 EAT · Both incorrect · model 47.20%"></i><i class="s" title="22 Dec 07:00 EAT · Both correct · model 47.35%"></i><i class="s" title="22 Dec 08:00 EAT · Both correct · model 48.27%"></i><i class="m" title="22 Dec 09:00 EAT · Only the model correct · model 50.13%"></i><i class="s" title="22 Dec 10:00 EAT · Both incorrect · model 48.51%"></i><i class="s" title="22 Dec 11:00 EAT · Both incorrect · model 48.29%"></i><i class="s" title="22 Dec 12:00 EAT · Both correct · model 48.23%"></i><i class="s" title="22 Dec 13:00 EAT · Both incorrect · model 49.16%"></i><i class="s" title="22 Dec 14:00 EAT · Both correct · model 48.27%"></i><i class="s" title="22 Dec 15:00 EAT · Both correct · model 48.72%"></i><i class="s" title="22 Dec 16:00 EAT · Both correct · model 48.50%"></i><i class="s" title="22 Dec 17:00 EAT · Both incorrect · model 48.42%"></i><i class="s" title="22 Dec 18:00 EAT · Both incorrect · model 48.33%"></i></div><span class="up">+1</span></div>
+<div class="maprow"><span>22 Dec</span><div><i class="s" title="22 Dec 19:00 EAT · Both correct · model 48.86%"></i><i class="s" title="22 Dec 20:00 EAT · Both correct · model 49.35%"></i><i class="s" title="22 Dec 21:00 EAT · Both incorrect · model 49.91%"></i><i class="s" title="22 Dec 22:00 EAT · Both incorrect · model 48.42%"></i><i class="s" title="22 Dec 23:00 EAT · Both incorrect · model 48.58%"></i><i class="s" title="23 Dec 00:00 EAT · Both incorrect · model 48.12%"></i><i class="s" title="23 Dec 01:00 EAT · Both incorrect · model 48.33%"></i><i class="s" title="23 Dec 02:00 EAT · Both correct · model 49.09%"></i><i class="s" title="23 Dec 03:00 EAT · Both correct · model 49.04%"></i><i class="s" title="23 Dec 04:00 EAT · Both correct · model 49.05%"></i><i class="s" title="23 Dec 05:00 EAT · Both incorrect · model 48.96%"></i><i class="s" title="23 Dec 06:00 EAT · Both correct · model 49.96%"></i><i class="m" title="23 Dec 07:00 EAT · Only the model correct · model 51.43%"></i><i class="b" title="23 Dec 08:00 EAT · Only the baseline correct · model 51.11%"></i><i class="m" title="23 Dec 09:00 EAT · Only the model correct · model 51.24%"></i><i class="m" title="23 Dec 10:00 EAT · Only the model correct · model 50.21%"></i><i class="s" title="23 Dec 11:00 EAT · Both correct · model 49.71%"></i><i class="b" title="23 Dec 12:00 EAT · Only the baseline correct · model 50.06%"></i><i class="s" title="23 Dec 13:00 EAT · Both incorrect · model 49.67%"></i><i class="s" title="23 Dec 14:00 EAT · Both incorrect · model 49.52%"></i><i class="s" title="23 Dec 15:00 EAT · Both incorrect · model 49.19%"></i><i class="s" title="23 Dec 16:00 EAT · Both correct · model 49.20%"></i><i class="b" title="23 Dec 17:00 EAT · Only the baseline correct · model 50.25%"></i><i class="m" title="23 Dec 18:00 EAT · Only the model correct · model 50.88%"></i></div><span class="up">+1</span></div>
+<div class="maprow"><span>23 Dec</span><div><i class="m" title="23 Dec 19:00 EAT · Only the model correct · model 50.49%"></i><i class="s" title="23 Dec 20:00 EAT · Both incorrect · model 49.43%"></i><i class="s" title="23 Dec 21:00 EAT · Both correct · model 49.41%"></i><i class="s" title="23 Dec 22:00 EAT · Both incorrect · model 48.93%"></i><i class="s" title="23 Dec 23:00 EAT · Both incorrect · model 48.44%"></i><i class="s" title="24 Dec 00:00 EAT · Both correct · model 48.94%"></i><i class="s" title="24 Dec 01:00 EAT · Both incorrect · model 48.46%"></i><i class="s" title="24 Dec 02:00 EAT · Both correct · model 48.14%"></i><i class="s" title="24 Dec 03:00 EAT · Both correct · model 48.01%"></i><i class="s" title="24 Dec 04:00 EAT · Both incorrect · model 48.11%"></i><i class="s" title="24 Dec 05:00 EAT · Both incorrect · model 48.22%"></i><i class="s" title="24 Dec 06:00 EAT · Both correct · model 48.12%"></i><i class="s" title="24 Dec 07:00 EAT · Both incorrect · model 48.01%"></i><i class="s" title="24 Dec 08:00 EAT · Both incorrect · model 48.17%"></i><i class="s" title="24 Dec 09:00 EAT · Both correct · model 48.94%"></i><i class="s" title="24 Dec 10:00 EAT · Both incorrect · model 48.66%"></i><i class="s" title="24 Dec 11:00 EAT · Both incorrect · model 48.10%"></i><i class="s" title="24 Dec 12:00 EAT · Both incorrect · model 48.47%"></i><i class="s" title="24 Dec 13:00 EAT · Both correct · model 48.07%"></i><i class="s" title="24 Dec 14:00 EAT · Both incorrect · model 48.23%"></i><i class="s" title="24 Dec 15:00 EAT · Both incorrect · model 49.06%"></i><i class="s" title="24 Dec 16:00 EAT · Both incorrect · model 48.78%"></i><i class="s" title="24 Dec 17:00 EAT · Both incorrect · model 49.36%"></i><i class="m" title="24 Dec 18:00 EAT · Only the model correct · model 50.86%"></i></div><span class="up">+2</span></div>
+<div class="maprow"><span>24 Dec</span><div><i class="m" title="24 Dec 19:00 EAT · Only the model correct · model 52.49%"></i><i class="b" title="24 Dec 20:00 EAT · Only the baseline correct · model 50.51%"></i><i class="b" title="24 Dec 21:00 EAT · Only the baseline correct · model 50.73%"></i><i class="b" title="24 Dec 22:00 EAT · Only the baseline correct · model 53.08%"></i><i class="m" title="24 Dec 23:00 EAT · Only the model correct · model 51.64%"></i><i class="m" title="25 Dec 00:00 EAT · Only the model correct · model 51.65%"></i><i class="m" title="25 Dec 01:00 EAT · Only the model correct · model 51.51%"></i><i class="m" title="25 Dec 02:00 EAT · Only the model correct · model 52.60%"></i><i class="m" title="25 Dec 03:00 EAT · Only the model correct · model 51.29%"></i><i class="m" title="25 Dec 04:00 EAT · Only the model correct · model 50.32%"></i><i class="s" title="25 Dec 05:00 EAT · Both correct · model 49.87%"></i><i class="m" title="25 Dec 06:00 EAT · Only the model correct · model 50.05%"></i><i class="s" title="25 Dec 07:00 EAT · Both correct · model 49.78%"></i><i class="s" title="25 Dec 08:00 EAT · Both incorrect · model 49.96%"></i><i class="m" title="25 Dec 09:00 EAT · Only the model correct · model 50.38%"></i><i class="s" title="25 Dec 10:00 EAT · Both incorrect · model 49.95%"></i><i class="m" title="25 Dec 11:00 EAT · Only the model correct · model 51.69%"></i><i class="m" title="25 Dec 12:00 EAT · Only the model correct · model 50.51%"></i><i class="m" title="25 Dec 13:00 EAT · Only the model correct · model 50.74%"></i><i class="b" title="25 Dec 14:00 EAT · Only the baseline correct · model 50.82%"></i><i class="b" title="25 Dec 15:00 EAT · Only the baseline correct · model 50.27%"></i><i class="b" title="25 Dec 16:00 EAT · Only the baseline correct · model 50.15%"></i><i class="b" title="25 Dec 17:00 EAT · Only the baseline correct · model 52.04%"></i><i class="b" title="25 Dec 18:00 EAT · Only the baseline correct · model 51.51%"></i></div><span class="up">+4</span></div>
+<div class="maprow"><span>25 Dec</span><div><i class="m" title="25 Dec 19:00 EAT · Only the model correct · model 52.04%"></i><i class="b" title="25 Dec 20:00 EAT · Only the baseline correct · model 51.54%"></i><i class="m" title="25 Dec 21:00 EAT · Only the model correct · model 51.30%"></i><i class="b" title="25 Dec 22:00 EAT · Only the baseline correct · model 51.16%"></i><i class="b" title="25 Dec 23:00 EAT · Only the baseline correct · model 50.46%"></i><i class="s" title="26 Dec 00:00 EAT · Both incorrect · model 49.80%"></i><i class="m" title="26 Dec 01:00 EAT · Only the model correct · model 50.37%"></i><i class="b" title="26 Dec 02:00 EAT · Only the baseline correct · model 51.01%"></i><i class="s" title="26 Dec 03:00 EAT · Both incorrect · model 49.01%"></i><i class="s" title="26 Dec 04:00 EAT · Both incorrect · model 49.23%"></i><i class="s" title="26 Dec 05:00 EAT · Both correct · model 49.06%"></i><i class="s" title="26 Dec 06:00 EAT · Both correct · model 49.61%"></i><i class="m" title="26 Dec 07:00 EAT · Only the model correct · model 50.64%"></i><i class="b" title="26 Dec 08:00 EAT · Only the baseline correct · model 50.49%"></i><i class="b" title="26 Dec 09:00 EAT · Only the baseline correct · model 50.09%"></i><i class="m" title="26 Dec 10:00 EAT · Only the model correct · model 50.21%"></i><i class="b" title="26 Dec 11:00 EAT · Only the baseline correct · model 50.47%"></i><i class="s" title="26 Dec 12:00 EAT · Both correct · model 49.36%"></i><i class="s" title="26 Dec 13:00 EAT · Both incorrect · model 48.86%"></i><i class="s" title="26 Dec 14:00 EAT · Both correct · model 49.48%"></i><i class="s" title="26 Dec 15:00 EAT · Both correct · model 48.12%"></i><i class="s" title="26 Dec 16:00 EAT · Both incorrect · model 48.17%"></i><i class="s" title="26 Dec 17:00 EAT · Both correct · model 48.68%"></i><i class="s" title="26 Dec 18:00 EAT · Both incorrect · model 48.48%"></i></div><span class="down">-2</span></div>
+<div class="maprow"><span>26 Dec</span><div><i class="s" title="26 Dec 19:00 EAT · Both correct · model 48.39%"></i><i class="s" title="26 Dec 20:00 EAT · Both incorrect · model 49.18%"></i><i class="s" title="26 Dec 21:00 EAT · Both incorrect · model 49.59%"></i><i class="s" title="26 Dec 22:00 EAT · Both correct · model 49.11%"></i><i class="s" title="26 Dec 23:00 EAT · Both correct · model 49.28%"></i><i class="s" title="27 Dec 00:00 EAT · Both correct · model 49.28%"></i><i class="s" title="27 Dec 01:00 EAT · Both incorrect · model 49.60%"></i><i class="s" title="27 Dec 02:00 EAT · Both incorrect · model 49.79%"></i><i class="s" title="27 Dec 03:00 EAT · Both correct · model 49.64%"></i><i class="s" title="27 Dec 04:00 EAT · Both incorrect · model 49.90%"></i><i class="b" title="27 Dec 05:00 EAT · Only the baseline correct · model 50.09%"></i><i class="m" title="27 Dec 06:00 EAT · Only the model correct · model 50.23%"></i><i class="s" title="27 Dec 07:00 EAT · Both correct · model 49.70%"></i><i class="s" title="27 Dec 08:00 EAT · Both incorrect · model 49.91%"></i><i class="s" title="27 Dec 09:00 EAT · Both incorrect · model 49.48%"></i><i class="s" title="27 Dec 10:00 EAT · Both incorrect · model 49.22%"></i><i class="s" title="27 Dec 11:00 EAT · Both incorrect · model 49.59%"></i><i class="s" title="27 Dec 12:00 EAT · Both correct · model 49.26%"></i><i class="s" title="27 Dec 13:00 EAT · Both incorrect · model 49.46%"></i><i class="s" title="27 Dec 14:00 EAT · Both incorrect · model 49.26%"></i><i class="s" title="27 Dec 15:00 EAT · Both correct · model 49.84%"></i><i class="s" title="27 Dec 16:00 EAT · Both correct · model 49.72%"></i><i class="m" title="27 Dec 17:00 EAT · Only the model correct · model 51.39%"></i><i class="m" title="27 Dec 18:00 EAT · Only the model correct · model 50.25%"></i></div><span class="up">+2</span></div>
+<div class="maprow"><span>27 Dec</span><div><i class="b" title="27 Dec 19:00 EAT · Only the baseline correct · model 50.26%"></i><i class="m" title="27 Dec 20:00 EAT · Only the model correct · model 50.30%"></i><i class="m" title="27 Dec 21:00 EAT · Only the model correct · model 51.43%"></i><i class="b" title="27 Dec 22:00 EAT · Only the baseline correct · model 50.60%"></i><i class="s" title="27 Dec 23:00 EAT · Both correct · model 49.82%"></i><i class="b" title="28 Dec 00:00 EAT · Only the baseline correct · model 51.64%"></i><i class="b" title="28 Dec 01:00 EAT · Only the baseline correct · model 51.35%"></i><i class="b" title="28 Dec 02:00 EAT · Only the baseline correct · model 50.87%"></i><i class="b" title="28 Dec 03:00 EAT · Only the baseline correct · model 53.97%"></i><i class="b" title="28 Dec 04:00 EAT · Only the baseline correct · model 51.41%"></i><i class="b" title="28 Dec 05:00 EAT · Only the baseline correct · model 52.37%"></i><i class="m" title="28 Dec 06:00 EAT · Only the model correct · model 51.56%"></i><i class="b" title="28 Dec 07:00 EAT · Only the baseline correct · model 50.53%"></i><i class="m" title="28 Dec 08:00 EAT · Only the model correct · model 50.58%"></i><i class="s" title="28 Dec 09:00 EAT · Both correct · model 49.63%"></i><i class="s" title="28 Dec 10:00 EAT · Both correct · model 49.63%"></i><i class="m" title="28 Dec 11:00 EAT · Only the model correct · model 50.16%"></i><i class="s" title="28 Dec 12:00 EAT · Both incorrect · model 49.18%"></i><i class="s" title="28 Dec 13:00 EAT · Both correct · model 48.31%"></i><i class="s" title="28 Dec 14:00 EAT · Both correct · model 48.00%"></i><i class="s" title="28 Dec 15:00 EAT · Both incorrect · model 48.28%"></i><i class="s" title="28 Dec 16:00 EAT · Both incorrect · model 47.88%"></i><i class="s" title="28 Dec 17:00 EAT · Both correct · model 48.17%"></i><i class="s" title="28 Dec 18:00 EAT · Both incorrect · model 48.32%"></i></div><span class="down">-4</span></div>
+</div>
+<div class="key"><span><i class="m"></i>Model alone right · 32</span><span><i class="b"></i>Baseline alone right · 28</span><span><i class="s"></i>Same call · 108</span></div>
+<p class="hint top">One square per forecast, read from left to right. Each row begins at 19:00 EAT on the date shown and ends at the following day’s 18:00 forecast. Net counts extra correct directions, measured in calls.</p>
+<div class="sp math"><span><b>32</b> gained</span><span>−</span><span><b>28</b> lost</span><span>=</span><span><b>4</b> extra correct</span></div>
+</div>
+<details class="question"><summary>How do the 82 model hits add up?</summary><div>
+<table><thead><tr><th>Model called</th><th>Actual higher</th><th>Actual flat or lower</th></tr></thead>
+<tbody><tr><th>Higher</th><td class="hit">32 right</td><td>28 wrong</td></tr>
+<tr><th>Flat or lower</th><td>58 wrong</td><td class="hit">50 right</td></tr></tbody></table>
+<p class="small top">Add 32 and 50 to get 82. The 108 agreements include 50 correct calls and 58 mistakes. This table is called a <b>confusion matrix</b>. An hour counts as higher only when the next closing price is strictly greater.</p>
+</div></details>
+</section>
+
+<section class="more" id="loss">
+<div class="cap">02 &nbsp; / &nbsp; Probability and accuracy</div>
+<h2>Try the 05:00 forecast yourself</h2>
+<p class="lead">At 05:00 EAT the price closed at $48,913.50. At 06:00 it closed at $48,841.80. That makes the answer 0. The 49.30% estimate is a historical reconstruction from Lesson 10.</p>
+<div class="card lab11 top">
+<div>
+<div class="row"><label for="estimate" class="plain">Chance of a higher close</label><output class="value" id="p" for="estimate">49.30%</output></div>
+<input type="range" id="estimate" min="0" max="10000" step="1" value="4930" aria-describedby="scale">
+<div class="row hint" id="scale"><span>0% · flat or lower</span><span>100% · higher</span></div>
+<fieldset><legend>Test an outcome</legend>
+<div class="opts"><input class="tick" id="down" name="answer" type="radio" value="0" checked><label for="down">Actual · lower</label>
+<input class="tick" id="up" name="answer" type="radio" value="1"><label for="up">Imagine higher</label></div></fieldset>
+<div class="presets"><button type="button" id="reset">Replay 05:00</button><button type="button" id="half">Try 50%</button><button type="button" id="ninety">Try 90%</button></div>
+</div>
+<div class="box" aria-live="polite"><div class="mini">Error for this hour</div>
+<div class="big" id="lossval">0.2431</div><span id="expr">(0.49304 − 0)²</span>
+<p id="message">The direction was right. Error is just below the neutral 0.2500.</p></div>
+</div>
+<noscript><p class="call top">The controls need JavaScript. With the actual lower close, 90% higher would have scored 0.81. If the close had risen, that same probability would have scored 0.01.</p></noscript>
+<p class="small top">The <b>Brier loss</b> averages these squared errors. Lower is better. Try 90% and toggle the outcome. One confident mistake costs 0.81, while one confident correct call costs 0.01. A 50% estimate always costs 0.25. The calculator uses the full saved estimate when you select Replay.</p>
+<div class="note top">On the separate 17 hours both methods got <b>8 of 17</b> directions right. The model scored 0.2509, the training up-rate 0.2503 and the neutral forecast 0.2500. These small differences give us little reason to change V2. A direction score also says nothing about trade size, fees or profit.</div>
+</section>
+
+<section class="more" id="forward">
+<div class="cap">03 &nbsp; / &nbsp; A test on new hours</div>
+<h2>Save the forecast before the answer arrives</h2>
+<p class="lead">A forward test records predictions as time passes. We keep the model and its settings fixed. When data returns after an outage we can look up an outcome for a saved forecast. We leave missed forecasts blank.</p>
+<div class="grid2 top">
+<article class="card"><h3>Example with laptop sleep</h3>
+<div class="event"><b>14:00:08</b><span>Save the probability that the 15:00 close will exceed the 14:00 close.</span></div>
+<div class="event"><b>14:20</b><span>The laptop goes to sleep. The prediction stays on disk.</span></div>
+<div class="event"><b>15:00</b><span>The result becomes observable on Kraken. The laptop is still asleep.</span></div>
+<div class="event"><b>16:12</b><span>On recovery, use the exact 15:00 close to score the earlier forecast. Leave 15:00 and 16:00 starts blank.</span></div>
+<div class="event"><b>17:00:08</b><span>Try a fresh forecast for 18:00. Times here illustrate the rule.</span></div></article>
+<article class="card"><h3>Rules for this exercise</h3>
+<p><b>Fixed fit.</b> Use the same 807 training examples ending at 19:00 EAT on 28 December as the last Lesson 10 model. The comparison forecast is fixed at 400 ÷ 807, about 49.57%. The second comparison is 50%.</p>
+<p><b>Three-minute window.</b> Save at most one forecast per hour, from HH:00:00 through HH:02:59. I chose this window to limit late arrivals. The script records the issue time and discards the candle still in progress.</p>
+<p><b>Results.</b> Compare the next completed close with the stored reference. If the exact outcome is no longer in the recent public history, display it as missing. Only scored hours enter the averages.</p>
+<p><b>Coverage.</b> Hours without forecasts may differ from the hours you captured. Read the gap count alongside the scores.</p></article>
+</div>
+</section>
+
+<section class="more" id="run"><div class="cap">04 &nbsp; / &nbsp; Windows practice</div>
+<h2>Run it in your existing CryptoBotV2 folder</h2>
+<div class="card steps">
+<p>Save <code>lesson11.py</code> beside <code>v2.py</code> and lessons 7 through 10. Python 3.10 or newer and your existing project files are enough. Your Lesson 3 and V2 windows can stay open.</p>
+<div class="sp"><h3>A · Check the old data offline</h3><pre>python lesson11.py</pre>
+<p>Find the 32 gains and 28 losses in the direction count. No account or forward log is opened.</p></div>
+<div class="sp"><h3>B · Start the forecast watcher</h3><pre>python lesson11.py --watch</pre>
+<p>Use a spare PowerShell window. The script checks public Kraken data immediately, then about eight seconds after each full hour. Leave this window open while testing. <b>WAIT</b> is normal when the first three minutes have passed. Press <kbd>Ctrl</kbd> + <kbd>C</kbd> in this window to stop, then use the same command to resume.</p>
+<p class="top">If you start at 13:20 EAT, expect the first saved prediction just after 14:00 and the first score just after 15:00, provided the feed and laptop remain available.</p></div>
+<div class="sp"><h3>C · Read the forecast log</h3><pre>python lesson11.py --review</pre>
+<p>Run this in another window in the same folder, or after stopping the watcher. It reads the most recent saved check offline. Try it after one forecast has been scored. Record <b>saved</b>, <b>no forecast</b>, <b>scored</b> and both Brier losses.</p></div>
+</div>
+<details class="question"><summary>What do WAIT, SAVED and PENDING mean?</summary><div class="small">
+<p><b>WAIT</b> means it is too late for this hour. <b>SAVED</b> means one probability is recorded. <b>ALREADY SAVED</b> protects the earlier prediction if you restart in the same hour.</p>
+<p><b>PENDING</b> means the saved check has not yet reached the target close. <b>MISSING</b> means the target has passed but the exact closing data is unavailable. Neither enters the score. The review counts eligible hours from the first eligible start through the last successful check, including pauses.</p>
+</div></details>
+<details class="question"><summary>What if the internet drops or I want to check just once?</summary><div class="small">
+<p>The watcher retries when a public check fails. Confirm Windows has the correct time and that your internet has returned. A closed terminal needs a manual restart. Keep just one Lesson 11 watcher open.</p>
+<p>For a single public check that can save a forecast or attach an outcome and then exits, use the following command.</p>
+<pre>python lesson11.py --once</pre>
+<p>Only <code>--watch</code> and <code>--once</code> update <code>output\lesson11\forecasts.sqlite3</code>. No account credentials, deposits or orders are involved. This file is separate from the V2 database.</p>
+</div></details>
+<p class="call top"><b>Your first checkpoint is one scored forecast.</b> Verify the saved issue time, target time and reference price. A single result tests that the process works. Keep the model out of trading decisions while you build evidence.</p>
+</section>
+<footer><p>Historical figures come from the saved Lesson 10 BTC/USD exercise and your 29 December 2026 screenshots. The seven-day and 17-hour results stay separate from the new forward log. Figures are rounded for display.</p>
+<p><a href="https://docs.kraken.com/api-reference/market-data/get-ohlc-data">Kraken hourly candles</a> &nbsp; · &nbsp; <a href="https://scikit-learn.org/stable/modules/generated/sklearn.metrics.brier_score_loss.html">Brier score</a> &nbsp; · &nbsp; <a href="https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.TimeSeriesSplit.html">Time-ordered evaluation</a></p></footer>
+</main>
+<script>"use strict";
+const $ = id => document.getElementById(id);
+const saved = 0.4930402699104341;
+const input = $("estimate");
+let prob = saved;
+function paint(){
+    const y = $("up").checked ? 1 : 0;
+    const loss = (prob - y)**2;
+    $("p").textContent = (100*prob).toFixed(2) + "%";
+    $("lossval").textContent = loss.toFixed(4);
+    $("expr").textContent = "(" + prob.toFixed(5) + " − " + y + ")²";
+    let message = "Exactly 50% gives 0.2500 for either outcome. No direction chosen.";
+    if (prob !== 0.5) {
+        const correct = Number(prob > 0.5) === y;
+        message = correct ? "Correct direction. " : "Wrong direction. ";
+        message += "Error is " + Math.abs(loss - 0.25).toFixed(4)
+                 + (correct ? " below" : " above") + " the neutral 0.2500.";
+    }
+    $("message").textContent = message;
+}
+function setProb(p){
+    prob = p;
+    input.value = String(Math.round(prob*10000));
+    paint();
+}
+input.addEventListener("input", () => setProb(Number(input.value)/10000));
+for(const id of ["down","up"]) $(id).addEventListener("change",paint);
+$("reset").addEventListener("click",() => {
+    $("down").checked = true;
+    setProb(saved);
+});
+$("half").addEventListener("click",() => setProb(.5));
+$("ninety").addEventListener("click",() => setProb(.9));
+$("down").checked = true;
+setProb(saved);
+</script>
+</body></html>
